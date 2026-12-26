@@ -40,8 +40,18 @@
   .esc-b b{display:block;font-size:19px}
   .esc-b span{display:block;font-size:14px;color:#555;margin-top:2px}
   .esc-x{flex:none;width:46px;border:0;border-radius:14px;background:#fff;color:#999;font-size:18px;cursor:pointer}
+  .esc-p{width:100%;max-width:420px;margin-top:6px;background:#1F3A7A;color:#fff;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;font-weight:bold;cursor:pointer;text-align:left}
+  .esc-p span{display:block;font-size:13px;font-weight:normal;opacity:.85;margin-top:2px}
   .esc-m{font-size:14px;color:#555;max-width:420px;margin:4px 0 0}
   #esc-msg{color:#B00020;font-weight:bold;min-height:1em}
+  #fx{position:fixed;left:0;right:0;top:0;height:48px;z-index:3;display:none;align-items:center;gap:8px;padding:0 8px;background:#1F3A7A;overflow-x:auto;white-space:nowrap;box-sizing:border-box}
+  #fx .fx-t{color:#fff;font-size:13px;flex:none;opacity:.9}
+  .fx-c{flex:none;display:inline-flex;align-items:center;border-radius:20px;background:#fff;color:#1F3A7A;font:inherit;font-size:14px;overflow:hidden;border:2px solid #fff}
+  .fx-c.at{background:#F2B705;border-color:#F2B705;font-weight:bold}
+  .fx-c.rm{background:#B00020;border-color:#B00020;color:#fff}
+  .fx-c button{border:0;background:transparent;color:inherit;font:inherit;padding:7px 10px;cursor:pointer}
+  .fx-c .fx-x{padding:7px 10px 7px 4px;font-size:15px;opacity:.8}
+  body.fx-on #portal{top:48px;height:calc(100% - 48px)}
 </style>
 </head>
 <body>
@@ -52,11 +62,13 @@
   <a id="direto" href="#">Abrir o portal</a>
 </div>
 <div id="inst"><img src="icon-192.png" alt=""><div class="tx" id="inst-tx"></div><button type="button" class="ok" id="inst-ok">Instalar</button><button type="button" class="x" id="inst-x" aria-label="Fechar">✕</button></div>
+<div id="fx"></div>
 <div id="esc">
   <img src="icon-192.png" alt="">
   <b class="esc-t">EREFEM Eneide Coelho Paixão Cavalcanti</b>
-  <h1>Escolha o(a) estudante</h1>
+  <h1>O que você quer abrir?</h1>
   <div id="esc-l"></div>
+  <button type="button" id="esc-portal" class="esc-p">🏫 Entrar no portal da escola <span>Equipe da escola (login com PIN)</span></button>
   <div id="esc-msg" class="esc-m"></div>
   <p class="esc-m">Para incluir outro(a) filho(a), abra o QR Code ou o link da carteirinha dele(a) neste celular.</p>
 </div>
@@ -81,8 +93,8 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     var ja = lista.filter(function (x) { return x.r === rAtual; })[0] || { r: rAtual };
     lista = [ja].concat(lista.filter(function (x) { return x.r !== rAtual; })); gravar(lista);
   }
-  var escolher = !q && lista.length > 1;
-  if (!q && lista.length === 1) { rAtual = lista[0].r; q = '?r=' + encodeURIComponent(rAtual); }
+  /* Aberta sem ?r= (ícone salvo) e com carteirinha guardada: pergunta se é para ver a carteirinha ou entrar no portal */
+  var escolher = !q && lista.length >= 1;
   var url = PORTAL + q;
 
   var fr = document.getElementById('portal'), abre = document.getElementById('abre'), dir = document.getElementById('direto');
@@ -91,7 +103,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   var abrir = function (r) {
     rAtual = r; lista = [lista.filter(function (x) { return x.r === r; })[0] || { r: r }].concat(lista.filter(function (x) { return x.r !== r; })); gravar(lista);
     q = '?r=' + encodeURIComponent(r); temR = true; url = PORTAL + q; dir.href = url;
-    document.getElementById('esc').style.display = 'none'; abre.style.display = 'flex'; abre.style.opacity = 1;
+    document.getElementById('esc').style.display = 'none'; abre.style.display = 'flex'; abre.style.opacity = 1; pintaFaixa();
     try { history.replaceState(null, '', location.pathname + q); } catch (e) {}
     fr.src = url;
   };
@@ -103,15 +115,14 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
       var b = document.createElement('button'); b.type = 'button'; b.className = 'esc-b';
       b.innerHTML = '<b></b><span></span>';
       b.querySelector('b').textContent = x.nome || ('Carteirinha ' + (i + 1));
-      b.querySelector('span').textContent = x.nome ? (x.turma || '') : 'Toque para abrir';
+      b.querySelector('span').textContent = 'Ver a carteirinha' + (x.nome && x.turma ? ' · ' + x.turma : '');
       b.onclick = function () { abrir(x.r); };
       var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'esc-x'; rm.textContent = '✕';
       rm.setAttribute('aria-label', 'Tirar deste celular');
       rm.onclick = function () {
         if (!confirmar(x)) return;
         lista = lista.filter(function (y) { return y.r !== x.r; }); gravar(lista);
-        if (lista.length === 1) { abrir(lista[0].r); return; }
-        if (!lista.length) { document.getElementById('esc').style.display = 'none'; fr.src = PORTAL; return; }
+        if (!lista.length) { entrarPortal(); return; }
         pintaEscolha();
       };
       li.appendChild(b); li.appendChild(rm); box.appendChild(li);
@@ -119,6 +130,47 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   };
   var confirmar = function (x) { var el = document.getElementById('esc-msg'); if (el.dataset.r === x.r) { el.textContent = ''; el.dataset.r = ''; return true; }
     el.dataset.r = x.r; el.textContent = 'Toque de novo no ✕ para tirar ' + (x.nome ? x.nome.split(' ')[0] : 'esta carteirinha') + ' deste celular.'; return false; };
+
+  var entrarPortal = function () {
+    rAtual = ''; temR = false; q = ''; url = PORTAL; dir.href = url;
+    document.getElementById('esc').style.display = 'none'; abre.style.display = 'flex'; abre.style.opacity = 1;
+    try { history.replaceState(null, '', location.pathname + '?portal'); } catch (e) {}
+    fr.src = PORTAL; pintaFaixa();
+  };
+  document.getElementById('esc-portal').onclick = function () { entrarPortal(); };
+  /* ===== Faixa no alto da carteirinha: todos os estudantes salvos neste celular, para trocar ou tirar ===== */
+  var fx = document.getElementById('fx'), fxRm = '';
+  var primeiro = function (n) { return String(n || '').split(' ')[0]; };
+  var pintaFaixa = function () {
+    if (!rAtual || !lista.length) { fx.style.display = 'none'; document.body.classList.remove('fx-on'); return; }
+    fx.innerHTML = '<span class="fx-t">Neste celular:</span>';
+    lista.forEach(function (x, i) {
+      var c = document.createElement('span');
+      c.className = 'fx-c' + (x.r === rAtual ? ' at' : '') + (fxRm === x.r ? ' rm' : '');
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = fxRm === x.r ? 'Tirar? Toque no ✕' : (x.nome ? primeiro(x.nome) + (x.turma ? ' · ' + x.turma : '') : 'Carteirinha ' + (i + 1));
+      b.onclick = function () { fxRm = ''; if (x.r !== rAtual) abrir(x.r); else pintaFaixa(); };
+      var rm = document.createElement('button'); rm.type = 'button'; rm.className = 'fx-x'; rm.textContent = '✕';
+      rm.setAttribute('aria-label', 'Tirar ' + (x.nome || 'esta carteirinha') + ' deste celular');
+      rm.onclick = function () {
+        if (fxRm !== x.r) { fxRm = x.r; pintaFaixa(); return; }
+        fxRm = ''; lista = lista.filter(function (y) { return y.r !== x.r; }); gravar(lista);
+        if (x.r === rAtual) {
+          if (lista.length) { abrir(lista[0].r); return; }
+          rAtual = ''; temR = false; try { history.replaceState(null, '', location.pathname); } catch (e) {}
+          fr.src = PORTAL;
+        }
+        pintaFaixa();
+      };
+      c.appendChild(b); c.appendChild(rm); fx.appendChild(c);
+    });
+    var pt = document.createElement('span'); pt.className = 'fx-c';
+    var pb = document.createElement('button'); pb.type = 'button'; pb.textContent = '🏫 Portal da escola';
+    pb.onclick = function () { entrarPortal(); };
+    pt.appendChild(pb); fx.appendChild(pt);
+    fx.style.display = 'flex'; document.body.classList.add('fx-on');
+  };
+  pintaFaixa();
   if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); }
   else fr.src = url;
   /* Se o portal demorar ou não abrir dentro desta página, mostra o botão para abrir direto */
@@ -158,7 +210,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     var m = e.data || {};
     if (m.eneide === 'pode') { dentro = true; avisa.push({ s: e.source, o: e.origin, t: 'pode' }); try { e.source.postMessage({ eneide: 'pode', v: estado() }, e.origin); } catch (x) {} bar.style.display = 'none'; }
     if (m.eneide === 'aluno' && m.r && m.r === rAtual && m.nome) {
-      lista = lista.map(function (x) { return x.r === m.r ? { r: x.r, nome: String(m.nome).slice(0, 80), turma: String(m.turma || '').slice(0, 40) } : x; }); gravar(lista);
+      lista = lista.map(function (x) { return x.r === m.r ? { r: x.r, nome: String(m.nome).slice(0, 80), turma: String(m.turma || '').slice(0, 40) } : x; }); gravar(lista); pintaFaixa();
     }
     if (m.eneide === 'instalar') { avisa.forEach(function (w) { w.t = 'resultado'; }); instalar(); }
   });
