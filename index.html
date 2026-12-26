@@ -42,6 +42,13 @@
   .esc-x{flex:none;width:46px;border:0;border-radius:14px;background:#fff;color:#999;font-size:18px;cursor:pointer}
   .esc-p{width:100%;max-width:420px;margin-top:6px;background:#1F3A7A;color:#fff;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;font-weight:bold;cursor:pointer;text-align:left}
   .esc-p span{display:block;font-size:13px;font-weight:normal;opacity:.85;margin-top:2px}
+  .esc-s{width:100%;max-width:420px;background:#fff;color:#1F3A7A;border:2px dashed #1F3A7A;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;font-weight:bold;cursor:pointer;text-align:left}
+  .esc-s span{display:block;font-size:13px;font-weight:normal;color:#555;margin-top:2px}
+  #scan{position:fixed;inset:0;z-index:9;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+  #scan video{width:100%;max-width:520px;max-height:70vh;object-fit:cover}
+  #scan .sq{position:absolute;width:62vmin;height:62vmin;border:4px solid #F2B705;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
+  #scan p{margin:14px 16px 10px;font-size:16px;min-height:2.6em;position:relative}
+  #scan button{position:relative;border:0;border-radius:12px;background:#fff;color:#1F3A7A;font:inherit;font-weight:bold;font-size:16px;padding:12px 22px}
   .esc-m{font-size:14px;color:#555;max-width:420px;margin:4px 0 0}
   #esc-msg{color:#B00020;font-weight:bold;min-height:1em}
   #fx{position:fixed;left:0;right:0;top:0;height:48px;z-index:3;display:none;align-items:center;gap:8px;padding:0 8px;background:#1F3A7A;overflow-x:auto;white-space:nowrap;box-sizing:border-box}
@@ -63,14 +70,16 @@
 </div>
 <div id="inst"><img src="icon-192.png" alt=""><div class="tx" id="inst-tx"></div><button type="button" class="ok" id="inst-ok">Instalar</button><button type="button" class="x" id="inst-x" aria-label="Fechar">✕</button></div>
 <div id="fx"></div>
+<div id="scan"><video id="scan-v" playsinline muted></video><div class="sq"></div><p id="scan-m">Aponte a câmera para o QR Code da carteirinha.</p><button type="button" id="scan-x">Cancelar</button></div>
 <div id="esc">
   <img src="icon-192.png" alt="">
   <b class="esc-t">EREFEM Eneide Coelho Paixão Cavalcanti</b>
   <h1>O que você quer abrir?</h1>
   <div id="esc-l"></div>
+  <button type="button" id="esc-scan" class="esc-s">📷 Escanear a carteirinha <span>Aponte a câmera para o QR Code da carteirinha do(a) estudante</span></button>
   <button type="button" id="esc-portal" class="esc-p">🏫 Entrar no portal da escola <span>Equipe da escola (login com PIN)</span></button>
   <div id="esc-msg" class="esc-m"></div>
-  <p class="esc-m">Para incluir outro(a) filho(a), abra o QR Code ou o link da carteirinha dele(a) neste celular.</p>
+  <p class="esc-m">Cada carteirinha lida fica salva neste celular. Toque no ✕ para tirar.</p>
 </div>
 <iframe id="portal" title="Portal EREFEM Eneide" allow="clipboard-write; camera; fullscreen"></iframe>
 <script>
@@ -94,15 +103,18 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     lista = [ja].concat(lista.filter(function (x) { return x.r !== rAtual; })); gravar(lista);
   }
   /* Aberta sem ?r= (ícone salvo) e com carteirinha guardada: pergunta se é para ver a carteirinha ou entrar no portal */
-  var escolher = !q && lista.length >= 1;
-  var url = PORTAL + q;
+  var celular = false; try { celular = matchMedia('(pointer:coarse)').matches; } catch (e) {}
+  var escolher = !q && (lista.length >= 1 || celular);
+  var PAIS = 'pais.html';
+  var urlDe = function (qq) { return /[?&]r=/.test(qq) ? PAIS + qq : PORTAL + qq; };
+  var url = urlDe(q);
 
   var fr = document.getElementById('portal'), abre = document.getElementById('abre'), dir = document.getElementById('direto');
-  dir.href = url;
+  dir.href = PORTAL + q;
   fr.onload = function () { if (!fr.src) return; abre.style.opacity = 0; setTimeout(function () { abre.style.display = 'none'; }, 300); };
   var abrir = function (r) {
     rAtual = r; lista = [lista.filter(function (x) { return x.r === r; })[0] || { r: r }].concat(lista.filter(function (x) { return x.r !== r; })); gravar(lista);
-    q = '?r=' + encodeURIComponent(r); temR = true; url = PORTAL + q; dir.href = url;
+    q = '?r=' + encodeURIComponent(r); temR = true; url = urlDe(q); dir.href = PORTAL + q;
     document.getElementById('esc').style.display = 'none'; abre.style.display = 'flex'; abre.style.opacity = 1; pintaFaixa();
     try { history.replaceState(null, '', location.pathname + q); } catch (e) {}
     fr.src = url;
@@ -122,7 +134,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
       rm.onclick = function () {
         if (!confirmar(x)) return;
         lista = lista.filter(function (y) { return y.r !== x.r; }); gravar(lista);
-        if (!lista.length) { entrarPortal(); return; }
+        if (!lista.length) { if (celular) { pintaEscolha(); return; } entrarPortal(); return; }
         pintaEscolha();
       };
       li.appendChild(b); li.appendChild(rm); box.appendChild(li);
@@ -164,6 +176,10 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
       };
       c.appendChild(b); c.appendChild(rm); fx.appendChild(c);
     });
+    var ad = document.createElement('span'); ad.className = 'fx-c';
+    var ab = document.createElement('button'); ab.type = 'button'; ab.textContent = '📷 Adicionar';
+    ab.onclick = function () { escanear(); };
+    ad.appendChild(ab); fx.appendChild(ad);
     var pt = document.createElement('span'); pt.className = 'fx-c';
     var pb = document.createElement('button'); pb.type = 'button'; pb.textContent = '🏫 Portal da escola';
     pb.onclick = function () { entrarPortal(); };
@@ -171,6 +187,47 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     fx.style.display = 'flex'; document.body.classList.add('fx-on');
   };
   pintaFaixa();
+  /* ===== Leitor de QR Code da carteirinha pela câmera do celular =====
+     Chrome/Android usa o leitor do próprio navegador (BarcodeDetector); no iPhone usa a biblioteca jsQR, baixada só quando precisa. */
+  var scan = document.getElementById('scan'), sv = document.getElementById('scan-v'), sm = document.getElementById('scan-m'), stream = null, lendo = false, det = null, cv = null;
+  var pararScan = function () { lendo = false; try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; scan.style.display = 'none'; };
+  var codigoDe = function (txt) {
+    txt = String(txt || '').trim(); var r = '';
+    try { var u = new URL(txt); if (/(^|\.)github\.io$|script\.google\.com$|googleusercontent\.com$/.test(u.hostname)) r = u.searchParams.get('r') || ''; } catch (e) { if (/^[A-Za-z0-9]{10,}$/.test(txt)) r = txt; }
+    return /^[A-Za-z0-9]{10,}$/.test(r) ? r : '';
+  };
+  var achou = function (txt) {
+    var r = codigoDe(txt);
+    if (!r) { sm.textContent = 'Este QR Code não é de uma carteirinha da escola. Tente de novo.'; return false; }
+    try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
+    pararScan(); abrir(r); return true;
+  };
+  var jsqr = function () { return new Promise(function (ok, no) { if (window.jsQR) return ok(); var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); };
+  var quadro = function () {
+    if (!lendo) return;
+    if (sv.readyState < 2) { requestAnimationFrame(quadro); return; }
+    if (det) { det.detect(sv).then(function (c) { if (c && c.length && achou(c[0].rawValue)) return; setTimeout(quadro, 120); }).catch(function () { setTimeout(quadro, 300); }); return; }
+    if (window.jsQR) {
+      cv = cv || document.createElement('canvas'); var w = sv.videoWidth, h = sv.videoHeight, k = Math.min(1, 640 / Math.max(w, h)); cv.width = w * k; cv.height = h * k;
+      var cx = cv.getContext('2d', { willReadFrequently: true }); cx.drawImage(sv, 0, 0, cv.width, cv.height);
+      var c = window.jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height, { inversionAttempts: 'dontInvert' });
+      if (c && c.data && achou(c.data)) return;
+    }
+    setTimeout(quadro, 150);
+  };
+  var escanear = function () {
+    sm.textContent = 'Aponte a câmera para o QR Code da carteirinha.'; scan.style.display = 'flex';
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { sm.textContent = 'Este celular não permite usar a câmera aqui. Use a câmera do celular para ler o QR Code da carteirinha.'; return; }
+    det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; }
+    var prep = det ? Promise.resolve() : jsqr().catch(function () { sm.textContent = 'Não foi possível carregar o leitor. Confira a internet ou use a câmera do celular.'; });
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (st) {
+      stream = st; sv.srcObject = st; return sv.play();
+    }).then(function () { return prep; }).then(function () { lendo = true; quadro(); }).catch(function (e) {
+      sm.textContent = /NotAllowed|Permission/i.test(String(e && (e.name || e.message))) ? 'Permita o uso da câmera para ler a carteirinha (toque no cadeado ao lado do endereço).' : 'Não foi possível abrir a câmera.';
+    });
+  };
+  document.getElementById('scan-x').onclick = pararScan;
+  document.getElementById('esc-scan').onclick = function () { escanear(); };
   if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); }
   else fr.src = url;
   /* Se o portal demorar ou não abrir dentro desta página, mostra o botão para abrir direto */
@@ -206,7 +263,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   setTimeout(mostra, 2500);
   /* A página dos pais (dentro do portal) pergunta se dá para instalar e pede a instalação pelo botão dela */
   window.addEventListener('message', function (e) {
-    if (!/^https:\/\/[a-z0-9-]+\.(googleusercontent|google)\.com$/.test(e.origin)) return;
+    if (e.origin !== location.origin && !/^https:\/\/[a-z0-9-]+\.(googleusercontent|google)\.com$/.test(e.origin)) return;
     var m = e.data || {};
     if (m.eneide === 'pode') { dentro = true; avisa.push({ s: e.source, o: e.origin, t: 'pode' }); try { e.source.postMessage({ eneide: 'pode', v: estado() }, e.origin); } catch (x) {} bar.style.display = 'none'; }
     if (m.eneide === 'aluno' && m.r && m.r === rAtual && m.nome) {
