@@ -54,9 +54,14 @@ main#login{max-width:760px;margin:0 auto;padding:16px}</style></head>
  function run(){var ok=null,er=null;var p=new Proxy({},{get:function(_,k){
    if(k==='withSuccessHandler')return function(f){ok=f;return p};if(k==='withFailureHandler')return function(f){er=f;return p};
    return function(){var a=[].slice.call(arguments);
+     /* consulta da carteirinha: mostra na hora a última resposta guardada neste celular e troca pela nova quando chegar */
+     var ck=k==='consultaAluno'?'eneide_c_'+String(a[0]||'').slice(0,40):'',vel=null,pill=null;
+     if(ck){try{vel=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){vel=null}
+       if(vel&&vel.r&&vel.r.ok&&ok){try{ok(vel.r)}catch(e){}pill=document.createElement('div');pill.textContent='⟳ Atualizando…';pill.style.cssText='position:fixed;right:10px;bottom:10px;z-index:99;background:#1F3A7A;color:#fff;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:14px;opacity:.9';document.body.appendChild(pill)}}
+     var tira=function(){if(pill){pill.remove();pill=null}};
      fetch(API+'?api='+encodeURIComponent(k)+'&a='+encodeURIComponent(JSON.stringify(a)),{credentials:'omit',cache:'no-store'})
-       .then(function(x){return x.json()}).then(function(j){if(j&&j.ok){ok&&ok(j.r)}else{er&&er(new Error((j&&j.erro)||'Erro'))}})
-       .catch(function(e){er&&er(e)})}}});return p}
+       .then(function(x){return x.json()}).then(function(j){tira();if(j&&j.ok){if(ck){try{if(j.r&&j.r.ok)localStorage.setItem(ck,JSON.stringify({t:Date.now(),r:j.r}));else localStorage.removeItem(ck)}catch(e){}}ok&&ok(j.r)}else if(!vel){er&&er(new Error((j&&j.erro)||'Erro'))}})
+       .catch(function(e){tira();if(vel&&vel.r){var w=document.createElement('div');w.textContent='Sem internet: mostrando a última consulta';w.style.cssText='position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#B00020;color:#fff;font:600 13px system-ui,sans-serif;padding:8px 10px;border-radius:12px;text-align:center';document.body.appendChild(w);setTimeout(function(){w.remove()},6000)}else{er&&er(e)}})}}});return p}
  window.google={script:{url:{getLocation:function(f){var o={};new URLSearchParams(location.search).forEach(function(v,k){o[k]=v});f({parameter:o})}}}};
  Object.defineProperty(window.google.script,'run',{get:run});})();
 </script><script>window.GAS_URL='https:\/\/script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';var GAS_URL=window.GAS_URL;
