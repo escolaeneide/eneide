@@ -24,6 +24,12 @@
   #abre img{width:110px;height:110px}
   #abre b{font-size:20px}
   #abre a{display:none;margin-top:8px;background:#1F3A7A;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold}
+  #inst{position:fixed;left:10px;right:10px;bottom:10px;z-index:5;display:none;align-items:center;gap:10px;background:#1F3A7A;color:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:15px}
+  #inst img{width:38px;height:38px;border-radius:50%;background:#fff;flex:none}
+  #inst .tx{flex:1;line-height:1.25}
+  #inst button{border:0;border-radius:10px;font-weight:bold;font-size:15px;padding:10px 14px;cursor:pointer}
+  #inst .ok{background:#F2B705;color:#1F3A7A}
+  #inst .x{background:transparent;color:#fff;font-size:20px;padding:6px 8px}
 </style>
 </head>
 <body>
@@ -33,6 +39,7 @@
   <span id="msg">Abrindo o portal…</span>
   <a id="direto" href="#">Abrir o portal</a>
 </div>
+<div id="inst"><img src="icon-192.png" alt=""><div class="tx" id="inst-tx"></div><button type="button" class="ok" id="inst-ok">Instalar</button><button type="button" class="x" id="inst-x" aria-label="Fechar">✕</button></div>
 <iframe id="portal" title="Portal EREFEM Eneide" allow="clipboard-write; camera; fullscreen"></iframe>
 <script>
 /* ENDEREÇO DO PORTAL (Apps Script). Só muda se a escola criar uma implantação nova. */
@@ -57,6 +64,39 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     if (abre.style.display !== 'none') { document.getElementById('msg').textContent = 'Se o portal não abrir, toque no botão:'; dir.style.display = 'inline-block'; }
   }, 12000);
 
+
+  /* ===== Instalar no celular =====
+     Android/Chrome: o navegador avisa que pode instalar (beforeinstallprompt) e o botão abre a janela de instalação.
+     iPhone: não existe instalação automática; mostra como fazer pelo botão Compartilhar. */
+  var temR = /[?&]r=/.test(q), adiar = null, bar = document.getElementById('inst'), tx = document.getElementById('inst-tx'), ok = document.getElementById('inst-ok');
+  var instalado = function () { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; };
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var fechou = function () { try { return localStorage.getItem('eneide_inst_x') === '1'; } catch (e) { return false; } };
+  var estado = function () { return instalado() ? 'instalado' : adiar ? 'prompt' : ios ? 'ios' : 'nao'; };
+  var avisa = [], dentro = false; /* páginas do portal que perguntaram */
+  var conta = function (v) { avisa.forEach(function (w) { try { w.s.postMessage({ eneide: w.t, v: v }, w.o); } catch (e) {} }); };
+  var mostra = function () {
+    if (!temR || dentro || fechou() || instalado()) { bar.style.display = 'none'; return; }
+    if (adiar) { tx.innerHTML = '<b>Instale a carteirinha no celular</b><br>Fica um ícone da escola na tela.'; ok.style.display = ''; bar.style.display = 'flex'; }
+    else if (ios) { tx.innerHTML = '<b>Salvar no iPhone:</b> toque em Compartilhar ⬆️ e depois em <b>Adicionar à Tela de Início</b>.'; ok.style.display = 'none'; bar.style.display = 'flex'; }
+  };
+  var instalar = function () {
+    if (!adiar) return;
+    adiar.prompt();
+    adiar.userChoice.then(function (c) { var v = c && c.outcome === 'accepted' ? 'ok' : 'prompt'; if (v === 'ok') { adiar = null; bar.style.display = 'none'; } conta(v); });
+  };
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); adiar = e; mostra(); conta('prompt'); });
+  window.addEventListener('appinstalled', function () { adiar = null; bar.style.display = 'none'; conta('ok'); });
+  ok.onclick = instalar;
+  document.getElementById('inst-x').onclick = function () { bar.style.display = 'none'; try { localStorage.setItem('eneide_inst_x', '1'); } catch (e) {} };
+  setTimeout(mostra, 2500);
+  /* A página dos pais (dentro do portal) pergunta se dá para instalar e pede a instalação pelo botão dela */
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.(googleusercontent|google)\.com$/.test(e.origin)) return;
+    var m = e.data || {};
+    if (m.eneide === 'pode') { dentro = true; avisa.push({ s: e.source, o: e.origin, t: 'pode' }); try { e.source.postMessage({ eneide: 'pode', v: estado() }, e.origin); } catch (x) {} bar.style.display = 'none'; }
+    if (m.eneide === 'instalar') { avisa.forEach(function (w) { w.t = 'resultado'; }); instalar(); }
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 })();
 </script>
