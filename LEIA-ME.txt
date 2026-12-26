@@ -1,0 +1,17 @@
+PÁGINA DE ENTRADA DO PORTAL – EREFEM ENEIDE (GitHub Pages)
+
+Esta pasta tem a "página de entrada" que dá ao portal o nome e o brasão da escola
+no atalho do celular e na aba do navegador. Ela não guarda dados: só abre o portal
+(Apps Script da conta da escola) por dentro.
+
+ARQUIVOS (todos vão juntos para o GitHub, na raiz do repositório):
+  index.html ............ a página de entrada
+  manifest.json ......... nome e ícones do atalho ("Instalar" / "Adicionar à tela inicial")
+  sw.js ................. arquivo exigido pelo Chrome para oferecer "Instalar"
+  icon-192.png, icon-512.png, icon-maskable-512.png ... brasão para Android
+  apple-touch-icon.png .. brasão para iPhone
+  favicon-32.png, favicon-48.png ... brasão da aba do navegador
+
+SE A ESCOLA CRIAR UMA IMPLANTAÇÃO NOVA DO APPS SCRIPT (endereço novo):
+  abra o index.html no GitHub, clique no lápis e troque o endereço na linha
+  var PORTAL = '...';  depois "Commit changes".

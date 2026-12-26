@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EREFEM Eneide Coelho Paixão Cavalcanti</title>
+<meta name="description" content="Portal da EREFEM Eneide Coelho Paixão Cavalcanti – Petrolina/PE">
+<meta name="theme-color" content="#1F3A7A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="EREFEM Eneide">
+<meta name="application-name" content="EREFEM Eneide">
+<meta property="og:title" content="EREFEM Eneide Coelho Paixão Cavalcanti">
+<meta property="og:description" content="Portal da escola – Petrolina/PE">
+<meta property="og:image" content="icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  html,body{margin:0;height:100%;background:#fff;font-family:Calibri,Carlito,Arial,sans-serif}
+  #portal{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #abre{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#1F3A7A;text-align:center;padding:24px;background:#fff;transition:opacity .3s}
+  #abre img{width:110px;height:110px}
+  #abre b{font-size:20px}
+  #abre a{display:none;margin-top:8px;background:#1F3A7A;color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:bold}
+</style>
+</head>
+<body>
+<div id="abre">
+  <img src="icon-192.png" alt="">
+  <b>EREFEM Eneide Coelho Paixão Cavalcanti</b>
+  <span id="msg">Abrindo o portal…</span>
+  <a id="direto" href="#">Abrir o portal</a>
+</div>
+<iframe id="portal" title="Portal EREFEM Eneide" allow="clipboard-write; camera; fullscreen"></iframe>
+<script>
+/* ENDEREÇO DO PORTAL (Apps Script). Só muda se a escola criar uma implantação nova. */
+var PORTAL = 'https://script.google.com/macros/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';
+
+(function () {
+  var q = location.search || '';
+  /* Atalho instalado no Android abre sem o "?r=": usa o da carteirinha guardada neste celular */
+  try {
+    var r = new URLSearchParams(q).get('r');
+    if (r) localStorage.setItem('eneide_r', r);
+    else if (!q && localStorage.getItem('eneide_r')) q = '?r=' + encodeURIComponent(localStorage.getItem('eneide_r'));
+  } catch (e) {}
+  var url = PORTAL + q;
+
+  var fr = document.getElementById('portal'), abre = document.getElementById('abre'), dir = document.getElementById('direto');
+  dir.href = url;
+  fr.onload = function () { abre.style.opacity = 0; setTimeout(function () { abre.style.display = 'none'; }, 300); };
+  fr.src = url;
+  /* Se o portal demorar ou não abrir dentro desta página, mostra o botão para abrir direto */
+  setTimeout(function () {
+    if (abre.style.display !== 'none') { document.getElementById('msg').textContent = 'Se o portal não abrir, toque no botão:'; dir.style.display = 'inline-block'; }
+  }, 12000);
+
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+})();
+</script>
+</body>
+</html>
