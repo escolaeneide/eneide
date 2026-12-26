@@ -61,6 +61,10 @@
   .fx-c button{border:0;background:transparent;color:inherit;font:inherit;padding:7px 10px;cursor:pointer}
   .fx-c .fx-x{padding:7px 10px 7px 4px;font-size:15px;opacity:.8}
   body.fx-on #portal{top:48px;height:calc(100% - 48px)}
+  #toast{position:fixed;left:12px;right:12px;bottom:14px;z-index:20;display:none;background:#1F3A7A;color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35;box-shadow:0 4px 18px rgba(0,0,0,.3)}
+  .esc-a{width:100%;max-width:420px;border:2px solid #1E9E57;background:#fff;color:#1E7D45;border-radius:14px;padding:12px 16px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;text-align:left}
+  .esc-a span{display:block;font-weight:normal;font-size:13px;color:#555;margin-top:2px}
+  .fx-c.av{background:#1E9E57;border-color:#1E9E57;color:#fff}
 </style>
 </head>
 <body>
@@ -72,6 +76,7 @@
 </div>
 <div id="inst"><img src="icon-192.png" alt=""><div class="tx" id="inst-tx"></div><button type="button" class="ok" id="inst-ok">Instalar</button><button type="button" class="x" id="inst-x" aria-label="Fechar">✕</button></div>
 <div id="fx"></div>
+<div id="toast" role="status"></div>
 <div id="scan"><video id="scan-v" playsinline muted></video><div class="sq"></div><p id="scan-m">Aponte a câmera para o QR Code da carteirinha.</p><button type="button" id="scan-x">Cancelar</button></div>
 <div id="esc">
   <img src="icon-192.png" alt="">
@@ -79,6 +84,7 @@
   <button type="button" id="esc-scan" class="esc-s"><i>📷</i><span><b>Escanear a carteirinha</b>Toque aqui e aponte a câmera para o QR Code da carteirinha do(a) estudante</span></button>
   <button type="button" id="esc-ouvir" class="esc-o">🔊 Ouvir como fazer</button>
   <div id="esc-l"></div>
+  <button type="button" id="esc-av" class="esc-a" style="display:none"></button>
   <button type="button" id="esc-portal" class="esc-p">🏫 Entrar no portal da escola <span>Equipe da escola (login com PIN)</span></button>
   <div id="esc-msg" class="esc-m"></div>
   <p class="esc-m">Cada carteirinha lida fica salva neste celular. Toque no ✕ para tirar.</p>
@@ -93,7 +99,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   if (pedeScan) { q = ''; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   /* Carteirinhas salvas neste celular: lista de códigos (?r=) e nomes enviados pelo portal */
   var ler = function () { try { return JSON.parse(localStorage.getItem('eneide_rs') || '[]'); } catch (e) { return []; } };
-  var gravar = function (l) { try { localStorage.setItem('eneide_rs', JSON.stringify(l.slice(0, 12))); } catch (e) {} };
+  var gravar = function (l) { try { localStorage.setItem('eneide_rs', JSON.stringify(l.slice(0, 12))); } catch (e) {} try { if (typeof pushSincroniza === 'function') setTimeout(pushSincroniza, 0); } catch (e) {} };
   var lista = ler();
   try {
     var antigo = localStorage.getItem('eneide_r');
@@ -179,6 +185,11 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
       };
       c.appendChild(b); c.appendChild(rm); fx.appendChild(c);
     });
+    var ligado = typeof pushOn === 'function' && pushOn();
+    var av = document.createElement('span'); av.className = 'fx-c' + (ligado ? ' av' : '');
+    var avb = document.createElement('button'); avb.type = 'button'; avb.textContent = ligado ? '🔔 Avisos ligados' : '🔔 Receber avisos';
+    avb.onclick = function () { avisosToque(); };
+    av.appendChild(avb); fx.appendChild(av);
     var ad = document.createElement('span'); ad.className = 'fx-c';
     var ab = document.createElement('button'); ab.type = 'button'; ab.textContent = '📷 Adicionar';
     ab.onclick = function () { escanear(); };
@@ -190,6 +201,81 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     fx.style.display = 'flex'; document.body.classList.add('fx-on');
   };
   pintaFaixa();
+  /* ===== Avisos da escola no celular (Firebase Cloud Messaging) =====
+     O responsável toca em "Receber avisos": o celular pede permissão, o Firebase dá um código do aparelho e a escola guarda
+     esse código junto com cada carteirinha salva aqui (entrada e saída, dia sem aula, turma liberada, convocação e outros registros). */
+  var API = 'https://script.google.com/macros/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';
+  var FB = { apiKey: "AIzaSyBywtfqRU32bS62ZKEHISqh5FF4jCwpZsQ", authDomain: "escola-eneide.firebaseapp.com", projectId: "escola-eneide", storageBucket: "escola-eneide.firebasestorage.app", messagingSenderId: "266150205587", appId: "1:266150205587:web:0625c4483ec8c874891566" };
+  var VAPID = 'BDsBUHYAR4cz7uNvsaFD4G95igWh8ju1Q9a8ZyE4xk5acKgX_ufc4FV3rOmTLTXMRxLReEpOxMAVbvnhuIWSUeQ';
+  var api = function (fn, a) { return fetch(API + '?api=' + fn + '&a=' + encodeURIComponent(JSON.stringify(a)), { credentials: 'omit', cache: 'no-store' }).then(function (x) { return x.json(); }); };
+  var toastT = 0, toast = function (t, ms) { var el = document.getElementById('toast'); el.innerHTML = t; el.style.display = 'block'; clearTimeout(toastT); toastT = setTimeout(function () { el.style.display = 'none'; }, ms || 6000); };
+  var pushLer = function () { try { return JSON.parse(localStorage.getItem('eneide_push') || 'null'); } catch (e) { return null; } };
+  var pushGrava = function (o) { try { if (o) localStorage.setItem('eneide_push', JSON.stringify(o)); else localStorage.removeItem('eneide_push'); } catch (e) {} };
+  var pushOn = function () { var p = pushLer(); return !!(p && p.tk && window.Notification && Notification.permission === 'granted'); };
+  var avDesl = 0;
+  var fbPronto = null, fbCarrega = function () {
+    if (fbPronto) return fbPronto;
+    var sc = function (u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); };
+    fbPronto = sc('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js').then(function () { return sc('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'); })
+      .then(function () { if (!firebase.apps.length) firebase.initializeApp(FB); var m = firebase.messaging();
+        /* com a página aberta, o aviso é mostrado por aqui */
+        m.onMessage(function (p) { var n = (p && p.notification) || {}, l = (p && p.fcmOptions && p.fcmOptions.link) || ''; navigator.serviceWorker.getRegistration().then(function (rg) { if (rg) rg.showNotification(n.title || 'EREFEM Eneide', { body: n.body || '', icon: 'icon-192.png', badge: 'favicon-48.png', data: { eneide: 1, link: l } }); }); toast('<b>' + (n.title || '') + '</b><br>' + (n.body || ''), 9000); });
+        return m; });
+    return fbPronto;
+  };
+  var pushInscreve = function (tk, rs) { return Promise.all(rs.map(function (r) { return api('pushInscrever', [r, tk]).catch(function () { return null; }); })); };
+  var avisosLigar = function () {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!('Notification' in window) || !('serviceWorker' in navigator)) {
+      toast(ios && !instalado() ? '<b>No iPhone:</b> primeiro salve na tela: toque em Compartilhar ⬆️ › <b>Adicionar à Tela de Início</b>. Depois abra pelo ícone da escola e toque de novo em 🔔 Receber avisos.' : 'Este celular ou navegador não recebe avisos. Use o Chrome atualizado.', 12000);
+      return;
+    }
+    if (!lista.length) { toast('Primeiro escaneie a carteirinha do(a) estudante (botão amarelo).'); return; }
+    if (Notification.permission === 'denied') { toast('Os avisos estão bloqueados neste celular. Toque no cadeado ao lado do endereço › <b>Permissões</b> › <b>Notificações</b> › Permitir.', 12000); return; }
+    toast('Toque em <b>Permitir</b> na pergunta do celular…', 15000);
+    Notification.requestPermission().then(function (p) {
+      if (p !== 'granted') { toast('Sem permissão, o celular não recebe os avisos. Se mudar de ideia, toque de novo em 🔔.'); return; }
+      return Promise.all([fbCarrega(), navigator.serviceWorker.register('sw.js')]).then(function (x) {
+        return x[0].getToken({ vapidKey: VAPID, serviceWorkerRegistration: x[1] });
+      }).then(function (tk) {
+        if (!tk) throw new Error('sem token');
+        var rs = lista.map(function (y) { return y.r; });
+        return pushInscreve(tk, rs).then(function () { pushGrava({ tk: tk, rs: rs }); pintaFaixa(); pintaAv();
+          var nomes = lista.map(function (y) { return y.nome ? primeiro(y.nome) : null; }).filter(Boolean);
+          toast('✅ Pronto! Este celular vai receber os avisos da escola' + (nomes.length ? ' de <b>' + nomes.join(', ') + '</b>' : '') + ': entrada e saída, dias sem aula, liberações e convocações.', 9000); });
+      });
+    }).catch(function () { toast('Não foi possível ligar os avisos agora. Confira a internet e tente de novo.'); });
+  };
+  var avisosDesligar = function () {
+    var p = pushLer(); if (!p) return;
+    Promise.all((p.rs || []).map(function (r) { return api('pushSair', [r, p.tk]).catch(function () {}); })).then(function () {
+      fbCarrega().then(function (m) { return m.deleteToken(); }).catch(function () {});
+      pushGrava(null); pintaFaixa(); pintaAv(); toast('Avisos desligados neste celular.');
+    });
+  };
+  var avisosToque = function () {
+    if (!pushOn()) { avisosLigar(); return; }
+    if (Date.now() - avDesl < 6000) { avDesl = 0; avisosDesligar(); return; }
+    avDesl = Date.now(); toast('🔔 Os avisos estão ligados neste celular. Para <b>desligar</b>, toque de novo em 🔔 agora.', 6000);
+  };
+  /* carteirinha nova neste celular com os avisos ligados: inscreve sozinha; carteirinha tirada: sai dos avisos */
+  var pushSincroniza = function () {
+    var p = pushLer(); if (!p || !pushOn()) return;
+    var rs = lista.map(function (y) { return y.r; }), novos = rs.filter(function (r) { return (p.rs || []).indexOf(r) < 0; }), saiu = (p.rs || []).filter(function (r) { return rs.indexOf(r) < 0; });
+    if (!novos.length && !saiu.length) return;
+    pushInscreve(p.tk, novos); saiu.forEach(function (r) { api('pushSair', [r, p.tk]).catch(function () {}); });
+    p.rs = rs; pushGrava(p);
+  };
+  var pintaAv = function () {
+    var b = document.getElementById('esc-av'); if (!b) return;
+    if (!lista.length) { b.style.display = 'none'; return; }
+    b.style.display = 'block';
+    b.innerHTML = pushOn() ? '🔔 Avisos ligados neste celular <span>Toque para desligar</span>' : '🔔 Receber avisos da escola no celular <span>Entrada e saída, dias sem aula, liberações e convocações</span>';
+  };
+  document.getElementById('esc-av').onclick = avisosToque;
+  setTimeout(pintaFaixa, 0);
+  if (pushOn()) { fbCarrega().catch(function () {}); setTimeout(pushSincroniza, 1500); }
+
   /* ===== Leitor de QR Code da carteirinha pela câmera do celular =====
      Chrome/Android usa o leitor do próprio navegador (BarcodeDetector); no iPhone usa a biblioteca jsQR, baixada só quando precisa. */
   var scan = document.getElementById('scan'), sv = document.getElementById('scan-v'), sm = document.getElementById('scan-m'), stream = null, lendo = false, det = null, cv = null;
@@ -242,7 +328,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     } catch (e) {}
   };
   if (!('speechSynthesis' in window)) document.getElementById('esc-ouvir').style.display = 'none';
-  if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); if (pedeScan) setTimeout(escanear, 300); }
+  if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); pintaAv(); if (pedeScan) setTimeout(escanear, 300); }
   else fr.src = url;
   /* Se o portal demorar ou não abrir dentro desta página, mostra o botão para abrir direto */
   setTimeout(function () {
