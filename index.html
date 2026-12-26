@@ -42,8 +42,10 @@
   .esc-x{flex:none;width:46px;border:0;border-radius:14px;background:#fff;color:#999;font-size:18px;cursor:pointer}
   .esc-p{width:100%;max-width:420px;margin-top:6px;background:#1F3A7A;color:#fff;border:0;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;font-weight:bold;cursor:pointer;text-align:left}
   .esc-p span{display:block;font-size:13px;font-weight:normal;opacity:.85;margin-top:2px}
-  .esc-s{width:100%;max-width:420px;background:#fff;color:#1F3A7A;border:2px dashed #1F3A7A;border-radius:14px;padding:14px 16px;font:inherit;font-size:17px;font-weight:bold;cursor:pointer;text-align:left}
-  .esc-s span{display:block;font-size:13px;font-weight:normal;color:#555;margin-top:2px}
+  .esc-s{width:100%;max-width:420px;display:flex;align-items:center;gap:14px;background:#F2B705;color:#1F3A7A;border:0;border-radius:18px;padding:16px 18px;font:inherit;cursor:pointer;text-align:left;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+  .esc-s i{font-style:normal;font-size:52px;line-height:1}
+  .esc-s span{font-size:14px;color:#1F3A7A}.esc-s b{display:block;font-size:21px;margin-bottom:2px}
+  .esc-o{border:2px solid #1F3A7A;background:#fff;color:#1F3A7A;border-radius:12px;padding:10px 16px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer}
   #scan{position:fixed;inset:0;z-index:9;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
   #scan video{width:100%;max-width:520px;max-height:70vh;object-fit:cover}
   #scan .sq{position:absolute;width:62vmin;height:62vmin;border:4px solid #F2B705;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
@@ -74,9 +76,9 @@
 <div id="esc">
   <img src="icon-192.png" alt="">
   <b class="esc-t">EREFEM Eneide Coelho Paixão Cavalcanti</b>
-  <h1>O que você quer abrir?</h1>
+  <button type="button" id="esc-scan" class="esc-s"><i>📷</i><span><b>Escanear a carteirinha</b>Toque aqui e aponte a câmera para o QR Code da carteirinha do(a) estudante</span></button>
+  <button type="button" id="esc-ouvir" class="esc-o">🔊 Ouvir como fazer</button>
   <div id="esc-l"></div>
-  <button type="button" id="esc-scan" class="esc-s">📷 Escanear a carteirinha <span>Aponte a câmera para o QR Code da carteirinha do(a) estudante</span></button>
   <button type="button" id="esc-portal" class="esc-p">🏫 Entrar no portal da escola <span>Equipe da escola (login com PIN)</span></button>
   <div id="esc-msg" class="esc-m"></div>
   <p class="esc-m">Cada carteirinha lida fica salva neste celular. Toque no ✕ para tirar.</p>
@@ -87,7 +89,8 @@
 var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';
 
 (function () {
-  var q = location.search || '';
+  var q = location.search || '', pedeScan = /[?&]scan=1/.test(q);
+  if (pedeScan) { q = ''; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   /* Carteirinhas salvas neste celular: lista de códigos (?r=) e nomes enviados pelo portal */
   var ler = function () { try { return JSON.parse(localStorage.getItem('eneide_rs') || '[]'); } catch (e) { return []; } };
   var gravar = function (l) { try { localStorage.setItem('eneide_rs', JSON.stringify(l.slice(0, 12))); } catch (e) {} };
@@ -104,7 +107,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   }
   /* Aberta sem ?r= (ícone salvo) e com carteirinha guardada: pergunta se é para ver a carteirinha ou entrar no portal */
   var celular = false; try { celular = matchMedia('(pointer:coarse)').matches; } catch (e) {}
-  var escolher = !q && (lista.length >= 1 || celular);
+  var escolher = !q && (lista.length >= 1 || celular || pedeScan);
   var PAIS = 'pais.html';
   var urlDe = function (qq) { return /[?&]r=/.test(qq) ? PAIS + qq : PORTAL + qq; };
   var url = urlDe(q);
@@ -147,7 +150,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     rAtual = ''; temR = false; q = ''; url = PORTAL; dir.href = url;
     document.getElementById('esc').style.display = 'none'; abre.style.display = 'flex'; abre.style.opacity = 1;
     try { history.replaceState(null, '', location.pathname + '?portal'); } catch (e) {}
-    fr.src = PORTAL; pintaFaixa();
+    fr.src = PORTAL + '?w=1'; pintaFaixa();
   };
   document.getElementById('esc-portal').onclick = function () { entrarPortal(); };
   /* ===== Faixa no alto da carteirinha: todos os estudantes salvos neste celular, para trocar ou tirar ===== */
@@ -228,7 +231,18 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   };
   document.getElementById('scan-x').onclick = pararScan;
   document.getElementById('esc-scan').onclick = function () { escanear(); };
-  if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); }
+  /* explicação falada (para quem não lê) */
+  document.getElementById('esc-ouvir').onclick = function () {
+    try {
+      var ss = window.speechSynthesis; ss.cancel();
+      var t = 'Olá! Esta é a página da escola Eneide Coelho. Para guardar a carteirinha do seu filho ou da sua filha neste celular, toque no botão amarelo, com a câmera. Depois, aponte a câmera para o quadradinho preto da carteirinha, o QR Code. Pronto: a carteirinha fica salva e você pode ver a hora que ele entrou e saiu da escola. Se tiver mais de um filho, faça o mesmo com cada carteirinha.';
+      var u = new SpeechSynthesisUtterance(t); u.lang = 'pt-BR'; u.rate = 0.9;
+      var vz = ss.getVoices().filter(function (v) { return /^pt(-|_)BR/i.test(v.lang); })[0]; if (vz) u.voice = vz;
+      ss.speak(u);
+    } catch (e) {}
+  };
+  if (!('speechSynthesis' in window)) document.getElementById('esc-ouvir').style.display = 'none';
+  if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); if (pedeScan) setTimeout(escanear, 300); }
   else fr.src = url;
   /* Se o portal demorar ou não abrir dentro desta página, mostra o botão para abrir direto */
   setTimeout(function () {
