@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Acompanhar pedido de documento – Escola Eneide Coelho Paixão Cavalcanti</title>
+<meta name="description" content="Acompanhe o andamento do seu pedido de declaração ou histórico na EREFEM Eneide Coelho Paixão Cavalcanti, Petrolina/PE, com o protocolo e o código.">
+<link rel="canonical" href="https://escolaeneide.github.io/eneide/acompanhar.html">
+<script>if (location.search) { var nx = document.createElement('meta'); nx.name = 'robots'; nx.content = 'noindex, nofollow'; document.head.appendChild(nx); }</script>
+<meta name="theme-color" content="#1F3A7A">
+<meta property="og:title" content="Acompanhar pedido de documento – Escola Eneide Coelho Paixão Cavalcanti">
+<meta property="og:description" content="Acompanhe o andamento do seu pedido de declaração ou histórico na EREFEM Eneide Coelho Paixão Cavalcanti, Petrolina/PE, com o protocolo e o código.">
+<meta property="og:image" content="https://escolaeneide.github.io/eneide/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef2fa;color:#1a1a2e;font-family:Calibri,Carlito,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.volta{display:inline-block;color:#1F3A7A;text-decoration:none;font-weight:bold;font-size:15px;padding:6px 0}
+.topo{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.topo img{width:56px;height:56px;border-radius:50%;background:#fff;flex:none}
+.topo small{display:block;color:#555;font-size:14px}
+h1{color:#1F3A7A;font-size:26px;margin:0}
+h2{color:#1F3A7A;font-size:19px;margin:22px 0 8px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card p{margin:6px 0;line-height:1.45;font-size:16px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 16px;font-weight:bold;font-size:17px;text-decoration:none;margin-top:10px;border:0;cursor:pointer;width:100%;font-family:inherit}
+.bt.wa{background:#1E9E57;color:#fff}.bt.az{background:#1F3A7A;color:#fff}.bt.br{background:#fff;color:#1F3A7A;border:2px solid #1F3A7A}
+.aviso{background:#fff8e1;border-left:5px solid #F2B705;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.4}
+ul.ck{list-style:none;padding:0;margin:4px 0}
+ul.ck li{padding:9px 0 9px 32px;border-bottom:1px solid #eef0f5;position:relative;font-size:16px;line-height:1.35}
+ul.ck li:last-child{border-bottom:0}
+ul.ck li::before{content:"☐";position:absolute;left:4px;top:7px;font-size:20px;color:#1F3A7A}
+.mut{color:#555;font-size:14px}
+nav.pags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+nav.pags a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:bold}
+nav.pags a.lg{grid-column:1/-1}
+@media print{body{background:#fff}.volta,nav.pags,.bt,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
+
+nav.pags a.lg{grid-column:1/-1}
+form label{display:block;font-weight:bold;color:#1F3A7A;margin:12px 0 4px;font-size:15px}
+form label small{font-weight:normal;color:#555}
+form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #b9c2d8;border-radius:10px;background:#fff;color:#111}
+form textarea{min-height:70px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid #F2B705;border-color:#1F3A7A}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:normal!important;color:#1a1a2e!important;background:#fff8e1;border-radius:10px;padding:10px 12px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.erro{color:#B00020;font-weight:bold;min-height:1.2em;margin:10px 0 0}
+.ok-box{background:#eefaf2;border:2px solid #1E9E57;border-radius:14px;padding:16px;margin:12px 0}
+.prot{font-size:24px;font-weight:bold;color:#1F3A7A;letter-spacing:.5px}
+.passos{list-style:none;padding:0;margin:10px 0}
+.passos li{position:relative;padding:8px 0 14px 34px;color:#888}
+.passos li::before{content:"";position:absolute;left:8px;top:10px;width:14px;height:14px;border-radius:50%;background:#cdd3e0}
+.passos li::after{content:"";position:absolute;left:14px;top:26px;bottom:-2px;width:2px;background:#cdd3e0}
+.passos li:last-child::after{display:none}
+.passos li.feito{color:#1a1a2e}.passos li.feito::before{background:#1E9E57}
+.passos li.atual{color:#1F3A7A;font-weight:bold}.passos li.atual::before{background:#F2B705;box-shadow:0 0 0 4px #fff1c2}
+.passos li small{display:block;font-weight:normal;color:#555}
+.sit{display:inline-block;border-radius:12px;padding:3px 12px;font-weight:bold;background:#e8ecf7;color:#1F3A7A}
+.sit.pr{background:#1E9E57;color:#fff}.sit.in{background:#F2B705;color:#1F3A7A}.sit.ca{background:#B00020;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<a class="volta" href="./">← Página inicial</a>
+<div class="topo"><img src="icon-192.png" alt=""><div><h1>Acompanhar pedido</h1><small>Escola Eneide Coelho Paixão Cavalcanti (EREFEM Eneide) · Petrolina/PE</small></div></div>
+<form id="f" class="card" novalidate>
+  <label for="p">Protocolo</label><input id="p" maxlength="12" placeholder="Ex.: 2026-0001" autocomplete="off">
+  <label for="c">Código</label><input id="c" maxlength="8" autocomplete="off" style="text-transform:uppercase">
+  <button class="bt az" type="submit" id="bt">🔎 Ver andamento</button>
+  <p class="erro" id="er" role="alert"></p>
+</form>
+<div id="meus"></div>
+<div id="res"></div>
+<p class="mut">Não tem o protocolo? Procure no seu e-mail a mensagem "Pedido recebido", ou fale com a escola pelo WhatsApp (87) 98877-2030 (somente mensagem de texto).</p>
+<nav class="pags" aria-label="Outras páginas">
+  <a class="lg" href="solicitar.html">📄 Pedir declaração ou histórico</a>
+  <a href="contato.html">📞 Fale com a escola</a>
+  <a href="matricula.html">📝 Matrícula 2027</a>
+</nav>
+</main>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';
+function post(api, a) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ api: api, a: a }), credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.erro) || 'Erro'); return j.r; });
+}
+function guardaPedido(p, c) { try { var l = JSON.parse(localStorage.getItem('eneide_sol') || '[]').filter(function (x) { return x.p !== p; }); l.unshift({ p: p, c: c }); localStorage.setItem('eneide_sol', JSON.stringify(l.slice(0, 10))); } catch (e) {} }
+var $ = function (i) { return document.getElementById(i); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var PASSOS = ['Recebida', 'Em andamento', 'Pronta para retirada', 'Entregue'];
+function mostra(r) {
+  var and = r.andamento || [], quando = {}; and.forEach(function (a) { quando[a[1]] = a[0]; });
+  var sit = r.situacao, idx = PASSOS.indexOf(sit === 'Precisa de informação' ? 'Em andamento' : sit);
+  var cls = sit === 'Pronta para retirada' || sit === 'Entregue' ? 'pr' : sit === 'Precisa de informação' ? 'in' : sit === 'Cancelada' ? 'ca' : '';
+  var txt = { 'Recebida': 'A escola recebeu o seu pedido.', 'Em andamento': 'A secretaria está preparando o documento.', 'Precisa de informação': 'A escola precisa de uma informação. Responda pelo WhatsApp da escola, (87) 98877-2030 (somente mensagem de texto), informando o protocolo.', 'Pronta para retirada': 'O documento está pronto! Retire na secretaria da escola, das 8h às 21h, com documento de identidade com foto.', 'Entregue': 'O documento já foi entregue.', 'Cancelada': 'O pedido foi cancelado.' }[sit] || '';
+  $('res').innerHTML = '<div class="card"><p class="mut">Protocolo ' + esc(r.protocolo) + ' · pedido feito em ' + esc(r.recebida) + '</p><h2 style="margin-top:4px">' + esc(r.doc) + (r.est ? ' – ' + esc(r.est) : '') + '</h2><p><span class="sit ' + cls + '">' + esc(sit) + '</span></p><p style="font-size:17px">' + esc(txt) + '</p>' + (r.msg ? '<div class="aviso">Mensagem da secretaria: <b>' + esc(r.msg) + '</b></div>' : '') +
+    (sit === 'Cancelada' ? '' : '<ol class="passos">' + PASSOS.map(function (s, i) { return '<li class="' + (i < idx ? 'feito' : i === idx ? 'atual' : '') + '">' + s + (quando[s] ? '<small>' + esc(quando[s]) + '</small>' : '') + '</li>'; }).join('') + '</ol>') +
+    '<p class="mut">Atualizado em ' + esc(r.atualizado) + '</p></div>';
+}
+function consulta(p, c) {
+  $('er').textContent = ''; $('res').innerHTML = '<p class="mut">Consultando…</p>';
+  post('solConsultar', [p, c]).then(function (r) { guardaPedido(r.protocolo, c.toUpperCase()); mostra(r); listaMeus(); })
+    .catch(function (e) { $('res').innerHTML = ''; $('er').textContent = (e && e.message && e.message !== 'Failed to fetch') ? e.message : 'Não foi possível consultar agora. Confira a internet e tente de novo.'; });
+}
+function listaMeus() {
+  var l = []; try { l = JSON.parse(localStorage.getItem('eneide_sol') || '[]'); } catch (e) {}
+  if (!l.length) { $('meus').innerHTML = ''; return; }
+  $('meus').innerHTML = '<div class="card"><b>Pedidos feitos neste celular:</b>' + l.map(function (x) { return '<button type="button" class="bt br" data-p="' + esc(x.p) + '" data-c="' + esc(x.c) + '">Protocolo ' + esc(x.p) + '</button>'; }).join('') + '</div>';
+  $('meus').querySelectorAll('button').forEach(function (b) { b.onclick = function () { $('p').value = b.dataset.p; $('c').value = b.dataset.c; consulta(b.dataset.p, b.dataset.c); }; });
+}
+$('f').onsubmit = function (ev) { ev.preventDefault(); var p = $('p').value.trim(), c = $('c').value.trim().toUpperCase(); if (!p || !c) { $('er').textContent = 'Escreva o protocolo e o código.'; return; } consulta(p, c); };
+var q = new URLSearchParams(location.search), qp = q.get('p'), qc = q.get('c');
+listaMeus();
+if (qp && qc) { $('p').value = qp; $('c').value = qc; try { history.replaceState(null, '', location.pathname); } catch (e) {} consulta(qp, qc); }
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body></html>

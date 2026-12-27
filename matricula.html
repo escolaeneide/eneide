@@ -35,6 +35,7 @@ ul.ck li::before{content:"☐";position:absolute;left:4px;top:7px;font-size:20px
 .mut{color:#555;font-size:14px}
 nav.pags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
 nav.pags a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:bold}
+nav.pags a.lg{grid-column:1/-1}
 @media print{body{background:#fff}.volta,nav.pags,.bt,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
@@ -75,6 +76,7 @@ nav.pags a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:
   <button class="bt br" type="button" onclick="window.print()">🖨️ Imprimir a lista</button>
 </div>
 <nav class="pags" aria-label="Outras páginas">
+  <a class="lg" href="solicitar.html">📄 Pedir declaração ou histórico</a>
   <a href="contato.html">📞 Fale com a escola</a>
   <a href="matricula.html">📝 Matrícula 2027</a>
 </nav>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedir declaração ou histórico – Escola Eneide Coelho Paixão Cavalcanti, Petrolina/PE</title>
+<meta name="description" content="Peça pela internet declaração de matrícula, frequência, transferência, conclusão ou histórico escolar da EREFEM Eneide Coelho Paixão Cavalcanti. Retirada na secretaria.">
+<link rel="canonical" href="https://escolaeneide.github.io/eneide/solicitar.html">
+<meta name="theme-color" content="#1F3A7A">
+<meta property="og:title" content="Pedir declaração ou histórico – Escola Eneide Coelho Paixão Cavalcanti, Petrolina/PE">
+<meta property="og:description" content="Peça pela internet declaração de matrícula, frequência, transferência, conclusão ou histórico escolar da EREFEM Eneide Coelho Paixão Cavalcanti. Retirada na secretaria.">
+<meta property="og:image" content="https://escolaeneide.github.io/eneide/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef2fa;color:#1a1a2e;font-family:Calibri,Carlito,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.volta{display:inline-block;color:#1F3A7A;text-decoration:none;font-weight:bold;font-size:15px;padding:6px 0}
+.topo{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.topo img{width:56px;height:56px;border-radius:50%;background:#fff;flex:none}
+.topo small{display:block;color:#555;font-size:14px}
+h1{color:#1F3A7A;font-size:26px;margin:0}
+h2{color:#1F3A7A;font-size:19px;margin:22px 0 8px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card p{margin:6px 0;line-height:1.45;font-size:16px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 16px;font-weight:bold;font-size:17px;text-decoration:none;margin-top:10px;border:0;cursor:pointer;width:100%;font-family:inherit}
+.bt.wa{background:#1E9E57;color:#fff}.bt.az{background:#1F3A7A;color:#fff}.bt.br{background:#fff;color:#1F3A7A;border:2px solid #1F3A7A}
+.aviso{background:#fff8e1;border-left:5px solid #F2B705;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.4}
+ul.ck{list-style:none;padding:0;margin:4px 0}
+ul.ck li{padding:9px 0 9px 32px;border-bottom:1px solid #eef0f5;position:relative;font-size:16px;line-height:1.35}
+ul.ck li:last-child{border-bottom:0}
+ul.ck li::before{content:"☐";position:absolute;left:4px;top:7px;font-size:20px;color:#1F3A7A}
+.mut{color:#555;font-size:14px}
+nav.pags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+nav.pags a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:bold}
+nav.pags a.lg{grid-column:1/-1}
+@media print{body{background:#fff}.volta,nav.pags,.bt,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
+
+nav.pags a.lg{grid-column:1/-1}
+form label{display:block;font-weight:bold;color:#1F3A7A;margin:12px 0 4px;font-size:15px}
+form label small{font-weight:normal;color:#555}
+form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #b9c2d8;border-radius:10px;background:#fff;color:#111}
+form textarea{min-height:70px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid #F2B705;border-color:#1F3A7A}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:normal!important;color:#1a1a2e!important;background:#fff8e1;border-radius:10px;padding:10px 12px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.erro{color:#B00020;font-weight:bold;min-height:1.2em;margin:10px 0 0}
+.ok-box{background:#eefaf2;border:2px solid #1E9E57;border-radius:14px;padding:16px;margin:12px 0}
+.prot{font-size:24px;font-weight:bold;color:#1F3A7A;letter-spacing:.5px}
+.passos{list-style:none;padding:0;margin:10px 0}
+.passos li{position:relative;padding:8px 0 14px 34px;color:#888}
+.passos li::before{content:"";position:absolute;left:8px;top:10px;width:14px;height:14px;border-radius:50%;background:#cdd3e0}
+.passos li::after{content:"";position:absolute;left:14px;top:26px;bottom:-2px;width:2px;background:#cdd3e0}
+.passos li:last-child::after{display:none}
+.passos li.feito{color:#1a1a2e}.passos li.feito::before{background:#1E9E57}
+.passos li.atual{color:#1F3A7A;font-weight:bold}.passos li.atual::before{background:#F2B705;box-shadow:0 0 0 4px #fff1c2}
+.passos li small{display:block;font-weight:normal;color:#555}
+.sit{display:inline-block;border-radius:12px;padding:3px 12px;font-weight:bold;background:#e8ecf7;color:#1F3A7A}
+.sit.pr{background:#1E9E57;color:#fff}.sit.in{background:#F2B705;color:#1F3A7A}.sit.ca{background:#B00020;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<a class="volta" href="./">← Página inicial</a>
+<div class="topo"><img src="icon-192.png" alt=""><div><h1>Pedir declaração ou histórico</h1><small>Escola Eneide Coelho Paixão Cavalcanti (EREFEM Eneide) · Petrolina/PE</small></div></div>
+<div class="card">
+  <p>Faça o pedido por aqui e acompanhe o andamento pelo número do protocolo.</p>
+  <p>📌 <b>Prazo:</b> até <b>20 dias</b>, que podem ser prorrogados por mais 10 com justificativa (Lei de Acesso à Informação, nº 12.527/2011). Quando o documento já está disponível, a entrega é imediata, e normalmente a escola entrega antes do prazo, conforme o tipo de documento.</p>
+  <p>🏫 O documento é <b>retirado na secretaria da escola</b> (das 8h às 21h), com <b>documento de identidade com foto</b>. A escola não envia documentos pela internet.</p>
+  <p>✉️ Você recebe um e-mail quando o documento estiver pronto.</p>
+</div>
+<form id="f" class="card" novalidate>
+  <label for="doc">Documento</label>
+  <select id="doc" required><option value="">Escolha…</option><option>Declaração de matrícula</option><option>Declaração de frequência</option><option>Declaração de transferência</option><option>Declaração de conclusão</option><option>Histórico escolar</option><option>Outro documento</option></select>
+  <div id="outro-b" hidden><label for="outro">Qual documento?</label><input id="outro" maxlength="120"></div>
+  <h2>Estudante</h2>
+  <label for="est">Nome completo do(a) estudante</label><input id="est" maxlength="120" autocomplete="off" required>
+  <label for="nasc">Data de nascimento do(a) estudante</label><input id="nasc" type="date" required>
+  <label for="turma">Turma ou ano em que estudou <small>(se souber)</small></label><input id="turma" maxlength="60" placeholder="Ex.: 9º ano A, 2025">
+  <h2>Quem está pedindo</h2>
+  <label for="sol">Seu nome completo</label><input id="sol" maxlength="120" autocomplete="name" required>
+  <label for="rel">Você é</label>
+  <select id="rel" required><option value="">Escolha…</option><option>O(a) próprio(a) estudante</option><option>Mãe, pai ou responsável legal</option><option>Outra pessoa</option></select>
+  <label for="tel">Telefone com DDD <small>(de preferência WhatsApp)</small></label><input id="tel" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="(87) 9xxxx-xxxx" required>
+  <label for="email">E-mail <small>(para receber o protocolo e os avisos)</small></label><input id="email" type="email" maxlength="120" autocomplete="email" required>
+  <label for="fin">Para que vai usar o documento? <small>(opcional)</small></label><input id="fin" maxlength="200" placeholder="Ex.: matrícula em outra escola, emprego, benefício">
+  <label for="obs">Observação <small>(opcional)</small></label><textarea id="obs" maxlength="500"></textarea>
+  <div class="hp" aria-hidden="true"><label for="site">Não preencha</label><input id="site" tabindex="-1" autocomplete="off"></div>
+  <label class="chk"><input type="checkbox" id="ciente"><span>Estou ciente de que o documento será <b>retirado presencialmente na secretaria da escola</b>, com documento de identidade com foto.</span></label>
+  <p class="mut">Os dados deste formulário são usados só para atender o pedido e falar com você sobre ele, se precisar.</p>
+  <button class="bt az" type="submit" id="env">📨 Enviar pedido</button>
+  <p class="erro" id="er" role="alert"></p>
+</form>
+<div id="ok" hidden></div>
+<p class="mut">Já fez um pedido? <a href="acompanhar.html">Acompanhe aqui</a>.</p>
+<nav class="pags" aria-label="Outras páginas">
+  <a class="lg" href="solicitar.html">📄 Pedir declaração ou histórico</a>
+  <a href="contato.html">📞 Fale com a escola</a>
+  <a href="matricula.html">📝 Matrícula 2027</a>
+</nav>
+</main>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';
+function post(api, a) {
+  return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ api: api, a: a }), credentials: 'omit', redirect: 'follow' })
+    .then(function (r) { return r.json(); }).then(function (j) { if (!j || !j.ok) throw new Error((j && j.erro) || 'Erro'); return j.r; });
+}
+function guardaPedido(p, c) { try { var l = JSON.parse(localStorage.getItem('eneide_sol') || '[]').filter(function (x) { return x.p !== p; }); l.unshift({ p: p, c: c }); localStorage.setItem('eneide_sol', JSON.stringify(l.slice(0, 10))); } catch (e) {} }
+var $ = function (i) { return document.getElementById(i); };
+$('doc').onchange = function () { $('outro-b').hidden = $('doc').value !== 'Outro documento'; };
+$('f').onsubmit = function (ev) {
+  ev.preventDefault(); $('er').textContent = '';
+  var n = $('nasc').value, nasc = n ? n.split('-').reverse().join('/') : '';
+  var o = { doc: $('doc').value, outro: $('outro').value, est: $('est').value, nasc: nasc, turma: $('turma').value, sol: $('sol').value, rel: $('rel').value,
+    tel: $('tel').value, email: $('email').value, fin: $('fin').value, obs: $('obs').value, hp: $('site').value, ciente: $('ciente').checked };
+  var falta = !o.doc ? 'Escolha o documento.' : !o.est.trim() ? 'Escreva o nome do(a) estudante.' : !nasc ? 'Informe a data de nascimento do(a) estudante.' : !o.sol.trim() ? 'Escreva o seu nome.' : !o.rel ? 'Diga quem está pedindo.' : o.tel.replace(/\D/g, '').length < 10 ? 'Escreva o telefone com DDD.' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(o.email.trim()) ? 'Escreva um e-mail válido.' : !o.ciente ? 'Marque que vai retirar o documento na secretaria.' : '';
+  if (falta) { $('er').textContent = falta; return; }
+  var b = $('env'); b.disabled = true; b.textContent = 'Enviando…';
+  post('solCriar', [o]).then(function (r) {
+    guardaPedido(r.protocolo, r.codigo);
+    var link = 'acompanhar.html?p=' + encodeURIComponent(r.protocolo) + '&c=' + encodeURIComponent(r.codigo);
+    $('f').hidden = true; window.scrollTo(0, 0);
+    $('ok').hidden = false;
+    $('ok').innerHTML = '<div class="ok-box"><h2 style="margin-top:0">✅ Pedido enviado!</h2><p>Guarde estes números para acompanhar o pedido:</p><p>Protocolo: <span class="prot">' + r.protocolo + '</span></p><p>Código: <span class="prot">' + r.codigo + '</span></p><p>Também mandamos os números para o seu e-mail. Quando o documento ficar pronto, você recebe outro e-mail; aí é só retirar na secretaria, das 8h às 21h, com documento com foto.</p><a class="bt az" href="' + link + '">🔎 Acompanhar o pedido</a></div>';
+  }).catch(function (e) { b.disabled = false; b.textContent = '📨 Enviar pedido'; $('er').textContent = (e && e.message && e.message !== 'Failed to fetch') ? e.message : 'Não foi possível enviar agora. Confira a internet e tente de novo.'; });
+};
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body></html>
