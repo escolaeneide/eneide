@@ -55,7 +55,7 @@ main#login{max-width:760px;margin:0 auto;padding:16px}</style></head>
      /* consulta da carteirinha: mostra na hora a última resposta guardada neste celular e troca pela nova quando chegar */
      var ck=k==='consultaAluno'?'eneide_c_'+String(a[0]||'').slice(0,40):'',vel=null,pill=null;
      /* código anônimo deste celular (sem dado pessoal), para a escola saber quantos celulares acompanham cada carteirinha */
-     if(k==='consultaAluno'){var dv='';try{dv=localStorage.getItem('eneide_dev')||'';if(!dv){dv=Math.random().toString(36).slice(2,10);localStorage.setItem('eneide_dev',dv)}}catch(e){}a[1]=String(a[1]||'link').split('|')[0]+'|'+dv+'|gh'}
+     if(k==='consultaAluno'){var dv='';try{dv=localStorage.getItem('eneide_dev')||'';if(!dv){dv=Math.random().toString(36).slice(2,10);localStorage.setItem('eneide_dev',dv)}}catch(e){}a[1]=String(a[1]||'link').split('|')[0]+'|'+dv+'|gh';/* aberta pela escola (portal › Página dos pais › Ver a página): não conta como acesso da família */if(/[?&]esc=1(&|$)/.test(location.search))a[1]='escola'}
      if(ck){try{vel=JSON.parse(localStorage.getItem(ck)||'null')}catch(e){vel=null}
        if(vel&&vel.r&&vel.r.ok&&ok){try{ok(vel.r)}catch(e){}pill=document.createElement('div');pill.textContent='⟳ Atualizando…';pill.style.cssText='position:fixed;right:10px;bottom:10px;z-index:99;background:#1F3A7A;color:#fff;font:600 13px system-ui,sans-serif;padding:6px 10px;border-radius:14px;opacity:.9';document.body.appendChild(pill)}}
      var tira=function(){if(pill){pill.remove();pill=null}};
