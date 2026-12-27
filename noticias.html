@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notícias e eventos – Escola Eneide Coelho Paixão Cavalcanti, Petrolina/PE</title>
+<meta name="description" content="Notícias, avisos e próximos eventos da EREFEM Eneide Coelho Paixão Cavalcanti, escola estadual do bairro João de Deus, Petrolina/PE.">
+<link rel="canonical" href="https://escolaeneide.github.io/eneide/noticias.html">
+<meta name="theme-color" content="#1F3A7A">
+<meta property="og:title" content="Notícias e eventos – Escola Eneide Coelho Paixão Cavalcanti, Petrolina/PE">
+<meta property="og:description" content="Notícias, avisos e próximos eventos da EREFEM Eneide Coelho Paixão Cavalcanti, escola estadual do bairro João de Deus, Petrolina/PE.">
+<meta property="og:image" content="https://escolaeneide.github.io/eneide/icon-512.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef2fa;color:#1a1a2e;font-family:Calibri,Carlito,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.volta{display:inline-block;color:#1F3A7A;text-decoration:none;font-weight:bold;font-size:15px;padding:6px 0}
+.topo{display:flex;align-items:center;gap:12px;margin:8px 0 14px}
+.topo img{width:56px;height:56px;border-radius:50%;background:#fff;flex:none}
+.topo small{display:block;color:#555;font-size:14px}
+h1{color:#1F3A7A;font-size:26px;margin:0}
+h2{color:#1F3A7A;font-size:19px;margin:22px 0 8px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card p{margin:6px 0;line-height:1.45;font-size:16px}
+.bt{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 16px;font-weight:bold;font-size:17px;text-decoration:none;margin-top:10px;border:0;cursor:pointer;width:100%;font-family:inherit}
+.bt.wa{background:#1E9E57;color:#fff}.bt.az{background:#1F3A7A;color:#fff}.bt.br{background:#fff;color:#1F3A7A;border:2px solid #1F3A7A}
+.aviso{background:#fff8e1;border-left:5px solid #F2B705;border-radius:10px;padding:10px 12px;margin:10px 0;font-size:15px;line-height:1.4}
+ul.ck{list-style:none;padding:0;margin:4px 0}
+ul.ck li{padding:9px 0 9px 32px;border-bottom:1px solid #eef0f5;position:relative;font-size:16px;line-height:1.35}
+ul.ck li:last-child{border-bottom:0}
+ul.ck li::before{content:"☐";position:absolute;left:4px;top:7px;font-size:20px;color:#1F3A7A}
+.mut{color:#555;font-size:14px}
+nav.pags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
+nav.pags a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:bold}
+nav.pags a.lg{grid-column:1/-1}
+@media print{body{background:#fff}.volta,nav.pags,.bt,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
+
+nav.pags a.lg{grid-column:1/-1}
+form label{display:block;font-weight:bold;color:#1F3A7A;margin:12px 0 4px;font-size:15px}
+form label small{font-weight:normal;color:#555}
+form input,form select,form textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid #b9c2d8;border-radius:10px;background:#fff;color:#111}
+form textarea{min-height:70px;resize:vertical}
+form input:focus,form select:focus,form textarea:focus{outline:2px solid #F2B705;border-color:#1F3A7A}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:normal!important;color:#1a1a2e!important;background:#fff8e1;border-radius:10px;padding:10px 12px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.erro{color:#B00020;font-weight:bold;min-height:1.2em;margin:10px 0 0}
+.ok-box{background:#eefaf2;border:2px solid #1E9E57;border-radius:14px;padding:16px;margin:12px 0}
+.prot{font-size:24px;font-weight:bold;color:#1F3A7A;letter-spacing:.5px}
+.passos{list-style:none;padding:0;margin:10px 0}
+.passos li{position:relative;padding:8px 0 14px 34px;color:#888}
+.passos li::before{content:"";position:absolute;left:8px;top:10px;width:14px;height:14px;border-radius:50%;background:#cdd3e0}
+.passos li::after{content:"";position:absolute;left:14px;top:26px;bottom:-2px;width:2px;background:#cdd3e0}
+.passos li:last-child::after{display:none}
+.passos li.feito{color:#1a1a2e}.passos li.feito::before{background:#1E9E57}
+.passos li.atual{color:#1F3A7A;font-weight:bold}.passos li.atual::before{background:#F2B705;box-shadow:0 0 0 4px #fff1c2}
+.passos li small{display:block;font-weight:normal;color:#555}
+.sit{display:inline-block;border-radius:12px;padding:3px 12px;font-weight:bold;background:#e8ecf7;color:#1F3A7A}
+.sit.pr{background:#1E9E57;color:#fff}.sit.in{background:#F2B705;color:#1F3A7A}.sit.ca{background:#B00020;color:#fff}
+</style>
+</head>
+<body>
+<main>
+<a class="volta" href="./">← Página inicial</a>
+<div class="topo"><img src="icon-192.png" alt=""><div><h1>Notícias e eventos</h1><small>Escola Eneide Coelho Paixão Cavalcanti (EREFEM Eneide) · Petrolina/PE</small></div></div>
+<div id="ev"></div>
+<div id="nt"><p class="mut">Carregando…</p></div>
+<nav class="pags" aria-label="Outras páginas">
+  <a class="lg" href="solicitar.html">📄 Pedir declaração ou histórico</a>
+  <a href="contato.html">📞 Fale com a escola</a>
+  <a href="matricula.html">📝 Matrícula 2027</a>
+  <a class="lg" href="noticias.html">📰 Notícias e eventos</a>
+</nav>
+</main>
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbyfGNeRM0-9DFLvoNbowNPzX__j3wGjQ1ph9QcyPqDIWkZ45f6Pp7h7qLOsFr5eP0aqUw/exec';
+var $ = function (i) { return document.getElementById(i); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var dt = function (d) { return /^\d{4}-\d{2}-\d{2}/.test(d || '') ? d.slice(8, 10) + '/' + d.slice(5, 7) + '/' + d.slice(0, 4) : ''; };
+var texto = function (t) { return esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, '<br>'); };
+var card = function (x) {
+  var ev = x.tipo === 'Evento';
+  return '<article class="card" id="' + esc(x.id) + '"><p class="mut" style="margin-top:0">' + (ev ? '📅 <b style="color:#1F3A7A">' + dt(x.data) + (x.hora ? ' às ' + esc(x.hora) : '') + '</b>' + (x.local ? ' · ' + esc(x.local) : '') : '📰 ' + dt(x.em)) + '</p>' +
+    '<h2 style="margin:4px 0 6px">' + esc(x.titulo) + '</h2>' + (x.resumo ? '<p><b>' + esc(x.resumo) + '</b></p>' : '') + (x.texto ? '<details' + (location.hash === '#' + x.id ? ' open' : '') + '><summary style="cursor:pointer;color:#1F3A7A;font-weight:bold">Ler mais</summary><p>' + texto(x.texto) + '</p></details>' : '') + '</article>';
+};
+var mostra = function (r) {
+  var E = (r && r.eventos) || [], N = (r && r.noticias) || [];
+  $('ev').innerHTML = E.length ? '<h2>📅 Próximos eventos</h2>' + E.map(card).join('') : '';
+  $('nt').innerHTML = N.length ? '<h2>📰 Notícias</h2>' + N.map(card).join('') : (E.length ? '' : '<div class="card"><p>Ainda não há notícias publicadas. Volte em breve!</p></div>');
+  if (location.hash) { var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) el.scrollIntoView(); }
+};
+try { var c = JSON.parse(localStorage.getItem('eneide_not') || 'null'); if (c) mostra(c); } catch (e) {}
+fetch(API + '?api=noticias&a=%5B%5D', { credentials: 'omit' }).then(function (x) { return x.json(); })
+  .then(function (j) { if (j && j.ok) { try { localStorage.setItem('eneide_not', JSON.stringify(j.r)); } catch (e) {} mostra(j.r); } })
+  .catch(function () { if (!localStorage.getItem('eneide_not')) $('nt').innerHTML = '<div class="card"><p>Não foi possível carregar agora. Confira a internet.</p></div>'; });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body></html>
