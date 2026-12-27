@@ -164,6 +164,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     document.getElementById('esc').style.display = 'none'; abre.style.display = 'flex'; abre.style.opacity = 1;
     try { history.replaceState(null, '', location.pathname + '?portal'); } catch (e) {}
     fr.src = PORTAL + '?w=1'; pintaFaixa();
+    if (navigator.onLine === false) { document.getElementById('msg').textContent = 'Sem internet: o portal da escola precisa de internet. As carteirinhas salvas abrem mesmo assim.'; }
   };
   document.getElementById('esc-portal').onclick = function () { entrarPortal(); };
   /* ===== Faixa no alto da carteirinha: todos os estudantes salvos neste celular, para trocar ou tirar ===== */
@@ -223,7 +224,8 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   var fbPronto = null, fbCarrega = function () {
     if (fbPronto) return fbPronto;
     var sc = function (u) { return new Promise(function (ok, no) { var x = document.createElement('script'); x.src = u; x.onload = ok; x.onerror = no; document.head.appendChild(x); }); };
-    fbPronto = sc('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js').then(function () { return sc('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'); })
+    var sc2 = function (l, g) { return sc(l).catch(function () { return sc(g); }); }; /* bibliotecas guardadas no site; se faltar, usa a do Google */
+    fbPronto = sc2('lib/firebase-app-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js').then(function () { return sc2('lib/firebase-messaging-compat.js', 'https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js'); })
       .then(function () { if (!firebase.apps.length) firebase.initializeApp(FB); var m = firebase.messaging();
         /* com a página aberta, o aviso é mostrado por aqui */
         m.onMessage(function (p) { var n = (p && p.notification) || {}, l = (p && p.fcmOptions && p.fcmOptions.link) || ''; navigator.serviceWorker.getRegistration().then(function (rg) { if (rg) rg.showNotification(n.title || 'EREFEM Eneide', { body: n.body || '', icon: 'icon-192.png', badge: 'favicon-48.png', data: { eneide: 1, link: l } }); }); toast('<b>' + (n.title || '') + '</b><br>' + (n.body || ''), 9000); });
@@ -298,7 +300,8 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
     pararScan(); abrir(r); return true;
   };
-  var jsqr = function () { return new Promise(function (ok, no) { if (window.jsQR) return ok(); var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); };
+  var jsqr1 = function (u) { return new Promise(function (ok, no) { if (window.jsQR) return ok(); var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); };
+  var jsqr = function () { return jsqr1('lib/jsQR.min.js').catch(function () { return jsqr1('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'); }); }; /* leitor guardado no site; se faltar, usa o do jsdelivr */
   var quadro = function () {
     if (!lendo) return;
     if (sv.readyState < 2) { requestAnimationFrame(quadro); return; }
