@@ -475,7 +475,9 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   /* a portaria do portal (dentro desta página) pede a câmera */
   window.addEventListener('message', function (e) {
     if (!/^https:\/\/[a-z0-9-]+\.(googleusercontent|google)\.com$/.test(e.origin)) return;
-    var m = e.data || {}; if (m.eneide !== 'ptCam') return;
+    var m = e.data || {};
+    if (m.eneide === 'recarregar') { fr.src = PORTAL + '?w=1&m=1'; return; }   /* botão mestre (Testar acessos): recarrega o portal sem apagar a sessão */
+    if (m.eneide !== 'ptCam') return;
     ptAlvo = { w: e.source, o: e.origin }; ptUlt = '';
     try { e.source.postMessage({ eneide: 'ptCamOk' }, e.origin); } catch (x) {}
     var a = ptAlvo; escanear(true); ptAlvo = a;
