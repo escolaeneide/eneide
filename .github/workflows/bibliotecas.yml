@@ -1,0 +1,28 @@
+name: Guardar bibliotecas no site
+# Baixa (versões fixas) o leitor de QR Code e o Firebase para a pasta lib/, para o app não depender de sites de fora.
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/bibliotecas.yml']
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar
+        run: |
+          mkdir -p lib
+          curl -fsSL -o lib/firebase-app-compat.js https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js
+          curl -fsSL -o lib/firebase-messaging-compat.js https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js
+          curl -fsSL -o lib/jsQR.min.js https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js
+          ls -l lib
+          sha256sum lib/*
+      - name: Gravar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib
+          git diff --cached --quiet || git commit -m "Bibliotecas guardadas no site (Firebase 10.12.2, jsQR 1.4.0)"
+          git push
