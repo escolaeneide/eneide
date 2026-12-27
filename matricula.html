@@ -36,6 +36,8 @@ ul.ck li::before{content:"☐";position:absolute;left:4px;top:7px;font-size:20px
 nav.pags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
 nav.pags a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:bold}
 nav.pags a.lg{grid-column:1/-1}
+@media(max-width:600px){main{padding:10px 12px 30px}.topo{margin:4px 0 10px}.topo img{width:42px;height:42px}.topo small{display:none}h1{font-size:23px}h2{font-size:17px;margin:16px 0 6px}.card{padding:13px;margin:8px 0}.card p{font-size:15.5px}
+nav.pags{gap:6px;margin-top:18px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}.so-pc{display:none!important}}
 @media print{body{background:#fff}.volta,nav.pags,.bt,.noprint{display:none!important}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
@@ -73,13 +75,14 @@ nav.pags a.lg{grid-column:1/-1}
 <div class="card noprint">
   <p><b>Dúvidas?</b> Mande mensagem de texto pelo WhatsApp da escola: <b>(87) 98877-2030</b>. Secretaria nas férias: das 7h às 13h.</p>
   <a class="bt wa" href="https://wa.me/5587988772030?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20a%20matr%C3%ADcula%202027.">💬 Tirar dúvida pelo WhatsApp</a>
-  <button class="bt br" type="button" onclick="window.print()">🖨️ Imprimir a lista</button>
+  <button class="bt br so-pc" type="button" onclick="window.print()">🖨️ Imprimir a lista</button>
 </div>
 <nav class="pags" aria-label="Outras páginas">
   <a class="lg" href="solicitar.html">📄 Pedir declaração ou histórico</a>
   <a href="contato.html">📞 Fale com a escola</a>
   <a href="matricula.html">📝 Matrícula 2027</a>
-  <a class="lg" href="noticias.html">📰 Notícias e eventos</a>
+  <a href="noticias.html">📰 Notícias</a>
+  <a href="https://www.instagram.com/erefemeneidecoelho/" target="_blank" rel="noopener">📸 Instagram</a>
 </nav>
 </main>
 <script>document.querySelectorAll('ul.ck li').forEach(function (li) { li.onclick = function () { li.classList.toggle('ok'); }; });

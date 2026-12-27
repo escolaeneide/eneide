@@ -9,7 +9,7 @@
 <link rel="canonical" href="https://escolaeneide.github.io/eneide/">
 <script>/* carteirinhas (?r=) e demais endereços com parâmetros não entram nos buscadores */
 if (location.search) { var nx = document.createElement('meta'); nx.name = 'robots'; nx.content = 'noindex, nofollow'; document.head.appendChild(nx); }</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"EREFEM Eneide Coelho Paixão Cavalcanti","alternateName":["Escola Eneide","Escola Eneide Coelho","Eneide Coelho","Escola Eneide Coelho Paixão Cavalcanti","EREFEM Eneide"],"url":"https://escolaeneide.github.io/eneide/","logo":"https://escolaeneide.github.io/eneide/icon-512.png","telephone":"+55 87 3866-6673","email":"escola.26140179@adm.educacao.pe.gov.br","address":{"@type":"PostalAddress","streetAddress":"Rua Projetada, S/N – João de Deus","addressLocality":"Petrolina","addressRegion":"PE","addressCountry":"BR"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"School","name":"EREFEM Eneide Coelho Paixão Cavalcanti","alternateName":["Escola Eneide","Escola Eneide Coelho","Eneide Coelho","Escola Eneide Coelho Paixão Cavalcanti","EREFEM Eneide"],"url":"https://escolaeneide.github.io/eneide/","sameAs":["https://www.instagram.com/erefemeneidecoelho/"],"logo":"https://escolaeneide.github.io/eneide/icon-512.png","telephone":"+55 87 3866-6673","email":"escola.26140179@adm.educacao.pe.gov.br","address":{"@type":"PostalAddress","streetAddress":"Rua Projetada, S/N – João de Deus","addressLocality":"Petrolina","addressRegion":"PE","addressCountry":"BR"}}</script>
 <meta name="theme-color" content="#1F3A7A">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -57,6 +57,13 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
   #scan .sq{position:absolute;width:62vmin;height:62vmin;border:4px solid #F2B705;border-radius:18px;box-shadow:0 0 0 999px rgba(0,0,0,.35);pointer-events:none}
   #scan p{margin:14px 16px 10px;font-size:16px;min-height:2.6em;position:relative}
   #scan button{position:relative;border:0;border-radius:12px;background:#fff;color:#1F3A7A;font:inherit;font-weight:bold;font-size:16px;padding:12px 22px}
+  #scan.pt{inset:0 0 auto 0;height:36vh;flex-direction:column;justify-content:flex-end;padding-bottom:6px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  #scan.pt video{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+  #scan.pt .sq{width:70vw;height:22vh;top:4vh;left:15vw;border-radius:12px;box-shadow:none}
+  #scan.pt p{margin:0 8px 6px;font-size:14px;min-height:0;background:rgba(0,0,0,.55);border-radius:8px;padding:4px 8px}
+  #scan.pt button{padding:8px 16px;font-size:14px}
+  #scan.pt.ok .sq{border-color:#1E9E57;background:rgba(30,158,87,.25)}
+  body.pt-cam #portal{top:36vh;height:64vh}
   .esc-m{font-size:14px;color:#555;max-width:420px;margin:4px 0 0}
   #esc-msg{color:#B00020;font-weight:bold;min-height:1em}
   #fx{position:fixed;left:0;right:0;top:0;height:48px;z-index:3;display:none;align-items:center;gap:8px;padding:0 8px;background:#1F3A7A;overflow-x:auto;white-space:nowrap;box-sizing:border-box}
@@ -71,6 +78,13 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
   .esc-a{width:100%;max-width:420px;border:2px solid #1E9E57;background:#fff;color:#1E7D45;border-radius:14px;padding:12px 16px;font:inherit;font-weight:bold;font-size:16px;cursor:pointer;text-align:left}
   .esc-a span{display:block;font-weight:normal;font-size:13px;color:#555;margin-top:2px}
   .fx-c.av{background:#1E9E57;border-color:#1E9E57;color:#fff}
+  #fx-menu{position:fixed;top:50px;right:8px;z-index:6;background:#fff;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,.3);padding:6px;display:flex;flex-direction:column;min-width:240px}
+  #fx-menu[hidden]{display:none}
+  #fx-menu button{border:0;background:transparent;text-align:left;font:inherit;font-size:16px;color:#1F3A7A;padding:12px;border-radius:10px;cursor:pointer}
+  #fx-menu button+button{border-top:1px solid #eef0f5}
+  #fx .fx-t{display:none}
+  .fx-c.fx-mais{margin-left:auto;background:#F2B705;border-color:#F2B705;font-weight:bold}
+
   .esc-lk{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .esc-lk a.lg{grid-column:1/-1}
   .esc-lk a{background:#fff;border:2px solid #1F3A7A;color:#1F3A7A;border-radius:12px;padding:11px 8px;text-align:center;text-decoration:none;font-weight:bold;font-size:15px}
@@ -109,7 +123,8 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
   #lp .sec{padding:8px clamp(16px,5vw,72px) 30px}
   #lp .sec h2{font-size:24px;margin:10px 0 14px;display:flex;align-items:center;gap:12px}
   #lp .sec h2 a{font-size:15px;color:#F2B705;font-weight:bold;margin-left:auto}
-  #lp .faixa{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  #lp .faixa{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  #lp .lp-ig{font-size:22px;line-height:1;padding:6px;border-radius:50%;background:rgba(255,255,255,.1)}
   #lp .faixa a,#lp .nt{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px;display:block}
   #lp .faixa b{display:block;font-size:17px;margin:6px 0 2px}#lp .faixa span{font-size:14px;opacity:.8}
   #lp .faixa i{font-style:normal;font-size:26px}
@@ -118,6 +133,19 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
   #lp .nt b{display:block;font-size:17px;margin:4px 0}
   #lp .nt span{font-size:14.5px;opacity:.85;line-height:1.4}
   #lp .rod{padding:22px clamp(16px,5vw,72px) 34px;border-top:1px solid rgba(255,255,255,.12);font-size:14px;opacity:.8;line-height:1.6}
+  /* celular: só o essencial (27/12) */
+  @media(max-width:600px){
+    #lp .nav{gap:10px;padding:10px 14px}#lp .marca{font-size:16px}#lp .marca img{width:34px;height:34px}
+    #lp .hero{padding:22px 16px 26px;gap:0}#lp .vis{display:none}
+    #lp .tag{font-size:12.5px;margin-bottom:6px}#lp h1{font-size:30px;margin-bottom:14px}
+    #lp li{font-size:16px;padding:5px 0 5px 26px}#lp ul{margin-bottom:18px}
+    #lp .ctas{flex-direction:column}#lp .c1,#lp .c2{width:100%;text-align:center;font-size:17px;padding:14px}
+    #lp .miudo{font-size:14px}
+    #lp .sec{padding:4px 16px 18px}#lp .sec h2{font-size:19px;margin:6px 0 10px}
+    #lp .nts{gap:10px}#lp .nt{padding:12px}#lp .nt b{font-size:16px}
+    #lp .faixa{grid-template-columns:1fr 1fr;gap:8px}#lp .faixa a{padding:12px 10px;display:flex;align-items:center;gap:8px}#lp .faixa i{font-size:22px}#lp .faixa b{font-size:14.5px;margin:0}#lp .faixa span{display:none}
+    #lp .rod{padding:16px;font-size:12.5px}
+  }
   @media(max-width:820px){#lp .links{display:none}#lp .hero{grid-template-columns:1fr;padding-top:30px;gap:26px}#lp .vis{height:320px}#lp .tela{height:260px;width:88%}#lp .tela .grande{font-size:28px}#lp .cart{width:80%}#lp .faixa{grid-template-columns:1fr 1fr}#lp .nts{grid-template-columns:1fr}#lp .bt-portal{padding:7px 12px;font-size:14px}}
 </style>
 </head>
@@ -129,13 +157,13 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
   <a id="direto" href="#">Abrir o portal</a>
 </div>
 <div id="inst"><img src="icon-192.png" alt=""><div class="tx" id="inst-tx"></div><button type="button" class="ok" id="inst-ok">Instalar</button><button type="button" class="x" id="inst-x" aria-label="Fechar">✕</button></div>
-<div id="fx"></div>
+<div id="fx"></div><div id="fx-menu" hidden></div>
 <div id="toast" role="status"></div>
 <div id="scan"><video id="scan-v" playsinline muted></video><div class="sq"></div><p id="scan-m">Aponte a câmera para o QR Code da carteirinha.</p><button type="button" id="scan-x">Cancelar</button></div>
 <div id="lp">
   <div class="nav"><a class="marca" href="./"><img src="icon-192.png" alt="">EREFEM Eneide</a>
     <div class="links"><a href="matricula.html">Matrícula 2027</a><a href="solicitar.html">Pedir documento</a><a href="noticias.html">Notícias</a><a href="contato.html">Fale com a escola</a></div><div class="sp"></div>
-    <button type="button" class="bt-portal" id="lp-portal">🏫 Portal da equipe</button></div>
+    <a class="lp-ig" href="https://www.instagram.com/erefemeneidecoelho/" target="_blank" rel="noopener" aria-label="Instagram da escola" title="Instagram da escola">📸</a><button type="button" class="bt-portal" id="lp-portal">🔐 Login</button></div>
   <section class="hero">
     <div>
       <p class="tag">ESCOLA ESTADUAL · PETROLINA/PE</p>
@@ -146,7 +174,7 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
         <li>Receba os avisos da escola no celular</li>
       </ul>
       <div class="ctas"><button type="button" class="c1" id="lp-scan">📷 Escanear a carteirinha</button><a class="c2" href="solicitar.html">📄 Pedir documento</a></div>
-      <p class="miudo">💬 WhatsApp (87) 98877-2030 · somente mensagem de texto</p>
+      <p class="miudo">💬 WhatsApp (87) 98877-2030 · somente mensagem de texto<br>📸 Instagram: <a href="https://www.instagram.com/erefemeneidecoelho/" target="_blank" rel="noopener" style="color:#F2B705;font-weight:bold">@erefemeneidecoelho</a></p>
     </div>
     <div class="vis" aria-hidden="true">
       <div class="tela"><div class="t1"><img src="icon-192.png" alt=""> MATRÍCULA · DOCUMENTOS · CONTATO</div><div class="chip">📝 Matrícula 2027</div><br><div class="grande">4 a 15 de janeiro</div></div>
@@ -160,8 +188,10 @@ if (location.search) { var nx = document.createElement('meta'); nx.name = 'robot
     <a href="solicitar.html"><i>📄</i><b>Pedir documento</b><span>Declarações e histórico</span></a>
     <a href="acompanhar.html"><i>🔎</i><b>Acompanhar pedido</b><span>Pelo protocolo</span></a>
     <a href="contato.html"><i>📞</i><b>Fale com a escola</b><span>WhatsApp, e-mail e endereço</span></a>
+    <a href="noticias.html"><i>📰</i><b>Notícias</b><span>Eventos e avisos</span></a>
+    <a href="https://www.instagram.com/erefemeneidecoelho/" target="_blank" rel="noopener"><i>📸</i><b>Instagram</b><span>@erefemeneidecoelho</span></a>
   </div></div>
-  <div class="rod">EREFEM Eneide Coelho Paixão Cavalcanti · Rua Projetada, S/N – João de Deus – Petrolina/PE · escola.26140179@adm.educacao.pe.gov.br</div>
+  <div class="rod">EREFEM Eneide Coelho Paixão Cavalcanti · Rua Projetada, S/N – João de Deus – Petrolina/PE · escola.26140179@adm.educacao.pe.gov.br · <a href="https://www.instagram.com/erefemeneidecoelho/" target="_blank" rel="noopener" style="color:#F2B705">Instagram @erefemeneidecoelho</a></div>
 </div>
 <div id="esc">
   <img src="icon-192.png" alt="">
@@ -184,6 +214,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
 (function () {
   var q = location.search || '', pedeScan = /[?&]scan=1/.test(q);
   if (pedeScan) { q = ''; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  var querInicio = /^\?inicio$/.test(q); if (querInicio) { q = ''; try { history.replaceState(null, '', location.pathname); } catch (e) {} }   /* "Página da escola" no menu ☰ Mais */
   /* Carteirinhas salvas neste celular: lista de códigos (?r=) e nomes enviados pelo portal */
   var ler = function () { try { return JSON.parse(localStorage.getItem('eneide_rs') || '[]'); } catch (e) { return []; } };
   var gravar = function (l) { try { localStorage.setItem('eneide_rs', JSON.stringify(l.slice(0, 12))); } catch (e) {} try { if (typeof pushSincroniza === 'function') setTimeout(pushSincroniza, 0); } catch (e) {} };
@@ -270,7 +301,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   var primeiro = function (n) { return String(n || '').split(' ')[0]; };
   var pintaFaixa = function () {
     if (!rAtual || !lista.length) { fx.style.display = 'none'; document.body.classList.remove('fx-on'); return; }
-    fx.innerHTML = '<span class="fx-t">Neste celular:</span>';
+    fx.innerHTML = '<span class="fx-t">Neste celular:</span>'; document.getElementById('fx-menu').hidden = true;
     lista.forEach(function (x, i) {
       var c = document.createElement('span');
       c.className = 'fx-c' + (x.r === rAtual ? ' at' : '') + (fxRm === x.r ? ' rm' : '');
@@ -291,19 +322,20 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
       };
       c.appendChild(b); c.appendChild(rm); fx.appendChild(c);
     });
+    /* ações num menu só ("☰ Mais"), para a faixa ficar limpa no celular */
     var ligado = typeof pushOn === 'function' && pushOn();
-    var av = document.createElement('span'); av.className = 'fx-c' + (ligado ? ' av' : '');
-    var avb = document.createElement('button'); avb.type = 'button'; avb.textContent = ligado ? '🔔 Avisos ligados' : '🔔 Receber avisos';
-    avb.onclick = function () { avisosToque(); };
-    av.appendChild(avb); fx.appendChild(av);
-    var ad = document.createElement('span'); ad.className = 'fx-c';
-    var ab = document.createElement('button'); ab.type = 'button'; ab.textContent = '📷 Adicionar';
-    ab.onclick = function () { escanear(); };
-    ad.appendChild(ab); fx.appendChild(ad);
-    var pt = document.createElement('span'); pt.className = 'fx-c';
-    var pb = document.createElement('button'); pb.type = 'button'; pb.textContent = '🏫 Portal da escola';
-    pb.onclick = function () { entrarPortal(); };
-    pt.appendChild(pb); fx.appendChild(pt);
+    var mc = document.createElement('span'); mc.className = 'fx-c fx-mais';
+    var mb = document.createElement('button'); mb.type = 'button'; mb.textContent = '☰ Mais';
+    mb.onclick = function (ev) { ev.stopPropagation(); var mm0 = document.getElementById('fx-menu'); mm0.hidden = !mm0.hidden; };
+    mc.appendChild(mb); fx.appendChild(mc);
+    var mm = document.getElementById('fx-menu');
+    mm.innerHTML = '';
+    [[ligado ? '🔔 Avisos ligados (toque 2× para desligar)' : '🔔 Receber avisos no celular', function () { avisosToque(); }],
+     ['📷 Adicionar outra carteirinha', function () { escanear(); }],
+     ['🏠 Página da escola', function () { location.href = './?inicio'; }],
+     ['🔐 Login', function () { entrarPortal(); }]].forEach(function (o) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = o[0]; b.onclick = function () { mm.hidden = true; o[1](); }; mm.appendChild(b);
+    });
     fx.style.display = 'flex'; document.body.classList.add('fx-on');
   };
   pintaFaixa();
@@ -386,13 +418,26 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   /* ===== Leitor de QR Code da carteirinha pela câmera do celular =====
      Chrome/Android usa o leitor do próprio navegador (BarcodeDetector); no iPhone usa a biblioteca jsQR, baixada só quando precisa. */
   var scan = document.getElementById('scan'), sv = document.getElementById('scan-v'), sm = document.getElementById('scan-m'), stream = null, lendo = false, det = null, cv = null;
-  var pararScan = function () { lendo = false; try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; scan.style.display = 'none'; };
+  /* modo portaria: a câmera fica aberta na parte de cima da tela e cada código lido vai para a portaria do portal (que fica visível embaixo) */
+  var ptAlvo = null, ptUlt = '', ptT = 0;
+  var pararScan = function () { lendo = false; try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; scan.style.display = 'none'; scan.classList.remove('pt'); document.body.classList.remove('pt-cam'); ptAlvo = null; };
   var codigoDe = function (txt) {
     txt = String(txt || '').trim(); var r = '';
     try { var u = new URL(txt); if (/(^|\.)github\.io$|script\.google\.com$|googleusercontent\.com$/.test(u.hostname)) r = u.searchParams.get('r') || ''; } catch (e) { if (/^[A-Za-z0-9]{10,}$/.test(txt)) r = txt; }
     return /^[A-Za-z0-9]{10,}$/.test(r) ? r : '';
   };
+  var achouPt = function (txt) {
+    txt = String(txt || '').trim(); if (!txt || !ptAlvo) return false;
+    var agora = Date.now(); if (txt === ptUlt && agora - ptT < 3500) return false;   // a mesma carteirinha ainda na frente da câmera
+    ptUlt = txt; ptT = agora;
+    try { ptAlvo.w.postMessage({ eneide: 'ptCod', c: txt }, ptAlvo.o); } catch (e) {}
+    try { navigator.vibrate && navigator.vibrate(90); } catch (e) {}
+    sm.textContent = '✅ Lido às ' + new Date().toLocaleTimeString('pt-BR').slice(0, 5) + '. Próxima carteirinha…';
+    scan.classList.add('ok'); setTimeout(function () { scan.classList.remove('ok'); }, 500);
+    return false;   // continua lendo
+  };
   var achou = function (txt) {
+    if (ptAlvo) return achouPt(txt);
     var r = codigoDe(txt);
     if (!r) { sm.textContent = 'Este QR Code não é de uma carteirinha da escola. Tente de novo.'; return false; }
     try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
@@ -412,10 +457,12 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     }
     setTimeout(quadro, 150);
   };
-  var escanear = function () {
-    sm.textContent = 'Aponte a câmera para o QR Code da carteirinha.'; scan.style.display = 'flex';
+  var escanear = function (pt) {
+    if (!pt) ptAlvo = null;
+    sm.textContent = pt ? 'Portaria: aponte para o código de barras ou o QR Code da carteirinha.' : 'Aponte a câmera para o QR Code da carteirinha.'; scan.style.display = 'flex';
+    if (pt) { scan.classList.add('pt'); document.body.classList.add('pt-cam'); }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { sm.textContent = 'Este celular não permite usar a câmera aqui. Use a câmera do celular para ler o QR Code da carteirinha.'; return; }
-    det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; }
+    det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({ formats: pt ? ['qr_code', 'code_128', 'code_39', 'ean_13', 'itf', 'codabar'] : ['qr_code'] }); } catch (e) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (x) { det = null; } }
     var prep = det ? Promise.resolve() : jsqr().catch(function () { sm.textContent = 'Não foi possível carregar o leitor. Confira a internet ou use a câmera do celular.'; });
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (st) {
       stream = st; sv.srcObject = st; return sv.play();
@@ -425,6 +472,14 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   };
   document.getElementById('scan-x').onclick = pararScan;
   document.getElementById('esc-scan').onclick = function () { escanear(); };
+  /* a portaria do portal (dentro desta página) pede a câmera */
+  window.addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+\.(googleusercontent|google)\.com$/.test(e.origin)) return;
+    var m = e.data || {}; if (m.eneide !== 'ptCam') return;
+    ptAlvo = { w: e.source, o: e.origin }; ptUlt = '';
+    try { e.source.postMessage({ eneide: 'ptCamOk' }, e.origin); } catch (x) {}
+    var a = ptAlvo; escanear(true); ptAlvo = a;
+  });
   /* explicação falada (para quem não lê) */
   document.getElementById('esc-ouvir').onclick = function () {
     try {
@@ -438,7 +493,7 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   if (!('speechSynthesis' in window)) document.getElementById('esc-ouvir').style.display = 'none';
   /* quem chega pelo Google ou pelo computador, sem carteirinha salva e sem o app instalado, vê a página de entrada da escola */
   var appInst = false; try { appInst = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) {}
-  var landing = !q && !pedeScan && !lista.length && !appInst;
+  var landing = querInicio || (!q && !pedeScan && !lista.length && !appInst);
   if (landing) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'none'; lp.style.display = 'block'; lpNoticias(); }
   else if (escolher) { abre.style.display = 'none'; document.getElementById('esc').style.display = 'flex'; pintaEscolha(); pintaAv(); if (pedeScan) setTimeout(escanear, 300); }
   else fr.src = url;
