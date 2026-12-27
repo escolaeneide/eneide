@@ -68,7 +68,7 @@ form input:focus,form select:focus,form textarea:focus{outline:2px solid #F2B705
 <div class="card">
   <p>Faça o pedido por aqui e acompanhe o andamento pelo número do protocolo.</p>
   <p>📌 <b>Prazo:</b> até <b>20 dias</b>, que podem ser prorrogados por mais 10 com justificativa (Lei de Acesso à Informação, nº 12.527/2011). Quando o documento já está disponível, a entrega é imediata, e normalmente a escola entrega antes do prazo, conforme o tipo de documento.</p>
-  <p>🏫 O documento é <b>retirado na secretaria da escola</b> (das 8h às 21h), com <b>documento de identidade com foto</b>. A escola não envia documentos pela internet.</p>
+  <p>🏫 O documento é <b>retirado na secretaria da escola</b> (das 8h às 21h; nas férias escolares, das 7h às 13h), com <b>documento de identidade com foto</b>. A escola não envia documentos pela internet.</p>
   <p>✉️ Você recebe um e-mail quando o documento estiver pronto.</p>
 </div>
 <form id="f" class="card" novalidate>
@@ -123,7 +123,7 @@ $('f').onsubmit = function (ev) {
     var link = 'acompanhar.html?p=' + encodeURIComponent(r.protocolo) + '&c=' + encodeURIComponent(r.codigo);
     $('f').hidden = true; window.scrollTo(0, 0);
     $('ok').hidden = false;
-    $('ok').innerHTML = '<div class="ok-box"><h2 style="margin-top:0">✅ Pedido enviado!</h2><p>Guarde estes números para acompanhar o pedido:</p><p>Protocolo: <span class="prot">' + r.protocolo + '</span></p><p>Código: <span class="prot">' + r.codigo + '</span></p><p>Também mandamos os números para o seu e-mail. Quando o documento ficar pronto, você recebe outro e-mail; aí é só retirar na secretaria, das 8h às 21h, com documento com foto.</p><a class="bt az" href="' + link + '">🔎 Acompanhar o pedido</a></div>';
+    $('ok').innerHTML = '<div class="ok-box"><h2 style="margin-top:0">✅ Pedido enviado!</h2><p>Guarde estes números para acompanhar o pedido:</p><p>Protocolo: <span class="prot">' + r.protocolo + '</span></p><p>Código: <span class="prot">' + r.codigo + '</span></p><p>Também mandamos os números para o seu e-mail. Quando o documento ficar pronto, você recebe outro e-mail; aí é só retirar na secretaria (8h às 21h; nas férias, 7h às 13h), com documento com foto.</p><a class="bt az" href="' + link + '">🔎 Acompanhar o pedido</a></div>';
   }).catch(function (e) { b.disabled = false; b.textContent = '📨 Enviar pedido'; $('er').textContent = (e && e.message && e.message !== 'Failed to fetch') ? e.message : 'Não foi possível enviar agora. Confira a internet e tente de novo.'; });
 };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
