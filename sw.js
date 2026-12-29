@@ -2,7 +2,7 @@
    - Guarda no celular só as páginas e figuras do site (nada de dados de aluno: a última consulta fica no próprio navegador).
    - Páginas: abre na hora a cópia guardada e busca a versão nova por trás (vale a partir da próxima abertura).
    - Avisos: Firebase Cloud Messaging (plano gratuito), com as bibliotecas guardadas no próprio site (pasta lib/). */
-const VERSAO = 'eneide-2027-01-d';
+const VERSAO = 'eneide-2027-01-e';
 const BASICO = ['./', 'pais.html', 'contato.html', 'matricula.html', 'solicitar.html', 'acompanhar.html', 'noticias.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'ig.png', 'wa.png',
   'lib/jsQR.min.js', 'lib/firebase-app-compat.js', 'lib/firebase-messaging-compat.js'];
 

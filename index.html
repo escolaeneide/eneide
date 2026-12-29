@@ -420,7 +420,9 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   var scan = document.getElementById('scan'), sv = document.getElementById('scan-v'), sm = document.getElementById('scan-m'), stream = null, lendo = false, det = null, cv = null;
   /* modo portaria: a câmera fica aberta na parte de cima da tela e cada código lido vai para a portaria do portal (que fica visível embaixo) */
   var ptAlvo = null, ptUlt = '', ptT = 0;
-  var pararScan = function () { lendo = false; try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; scan.style.display = 'none'; scan.classList.remove('pt'); document.body.classList.remove('pt-cam'); ptAlvo = null; };
+  /* modo código (SIGBE – biblioteca): lê um código de barras (ISBN, etiqueta do livro, carteirinha) e devolve ao portal */
+  var cdAlvo = null, zx = null;
+  var pararScan = function () { lendo = false; try { if (stream) stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; scan.style.display = 'none'; scan.classList.remove('pt'); document.body.classList.remove('pt-cam'); ptAlvo = null; cdAlvo = null; };
   var codigoDe = function (txt) {
     txt = String(txt || '').trim(); var r = '';
     try { var u = new URL(txt); if (/(^|\.)github\.io$|script\.google\.com$|googleusercontent\.com$/.test(u.hostname)) r = u.searchParams.get('r') || ''; } catch (e) { if (/^[A-Za-z0-9]{10,}$/.test(txt)) r = txt; }
@@ -437,6 +439,12 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     return false;   // continua lendo
   };
   var achou = function (txt) {
+    if (cdAlvo) {
+      txt = String(txt || '').trim(); if (!txt) return false;
+      try { cdAlvo.w.postMessage({ eneide: 'lerCodR', id: cdAlvo.id, c: txt }, cdAlvo.o); } catch (e) {}
+      try { navigator.vibrate && navigator.vibrate(120); } catch (e) {}
+      pararScan(); return true;
+    }
     if (ptAlvo) return achouPt(txt);
     var r = codigoDe(txt);
     if (!r) { sm.textContent = 'Este QR Code não é de uma carteirinha da escola. Tente de novo.'; return false; }
@@ -445,8 +453,20 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   };
   var jsqr1 = function (u) { return new Promise(function (ok, no) { if (window.jsQR) return ok(); var sc = document.createElement('script'); sc.src = u; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); };
   var jsqr = function () { return jsqr1('lib/jsQR.min.js').catch(function () { return jsqr1('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'); }); }; /* leitor guardado no site; se faltar, usa o do jsdelivr */
+  /* iPhone (sem leitor no navegador): biblioteca ZXing, que lê também código de barras de livro (ISBN) */
+  var zxing = function () { return new Promise(function (ok, no) { if (window.ZXing) return ok(); var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/@zxing/library@0.21.3/umd/index.min.js'; sc.onload = ok; sc.onerror = no; document.head.appendChild(sc); }); };
+  var zxLer = function () {
+    try {
+      var Z = window.ZXing; if (!zx) { var h = new Map(); h.set(Z.DecodeHintType.POSSIBLE_FORMATS, [Z.BarcodeFormat.EAN_13, Z.BarcodeFormat.EAN_8, Z.BarcodeFormat.UPC_A, Z.BarcodeFormat.CODE_128, Z.BarcodeFormat.CODE_39, Z.BarcodeFormat.ITF, Z.BarcodeFormat.QR_CODE]); h.set(Z.DecodeHintType.TRY_HARDER, true); zx = new Z.MultiFormatReader(); zx.setHints(h); }
+      cv = cv || document.createElement('canvas'); var w = sv.videoWidth, hh = sv.videoHeight, k = Math.min(1, 1000 / Math.max(w, hh)); cv.width = w * k; cv.height = hh * k;
+      cv.getContext('2d', { willReadFrequently: true }).drawImage(sv, 0, 0, cv.width, cv.height);
+      var r = zx.decode(new Z.BinaryBitmap(new Z.HybridBinarizer(new Z.HTMLCanvasElementLuminanceSource(cv))));
+      return r && r.getText ? r.getText() : '';
+    } catch (e) { return ''; }
+  };
   var quadro = function () {
     if (!lendo) return;
+    if (cdAlvo && !det && window.ZXing && sv.readyState >= 2) { var t = zxLer(); if (t && achou(t)) return; setTimeout(quadro, 200); return; }
     if (sv.readyState < 2) { requestAnimationFrame(quadro); return; }
     if (det) { det.detect(sv).then(function (c) { if (c && c.length && achou(c[0].rawValue)) return; setTimeout(quadro, 120); }).catch(function () { setTimeout(quadro, 300); }); return; }
     if (window.jsQR) {
@@ -459,11 +479,12 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
   };
   var escanear = function (pt) {
     if (!pt) ptAlvo = null;
-    sm.textContent = pt ? 'Portaria: aponte para o código de barras ou o QR Code da carteirinha.' : 'Aponte a câmera para o QR Code da carteirinha.'; scan.style.display = 'flex';
+    var cod = pt === 'cod'; if (cod) pt = false;
+    sm.textContent = cod ? 'Aponte a câmera para o código de barras (ISBN do livro, etiqueta ou carteirinha).' : pt ? 'Portaria: aponte para o código de barras ou o QR Code da carteirinha.' : 'Aponte a câmera para o QR Code da carteirinha.'; scan.style.display = 'flex';
     if (pt) { scan.classList.add('pt'); document.body.classList.add('pt-cam'); }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { sm.textContent = 'Este celular não permite usar a câmera aqui. Use a câmera do celular para ler o QR Code da carteirinha.'; return; }
-    det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({ formats: pt ? ['qr_code', 'code_128', 'code_39', 'ean_13', 'itf', 'codabar'] : ['qr_code'] }); } catch (e) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (x) { det = null; } }
-    var prep = det ? Promise.resolve() : jsqr().catch(function () { sm.textContent = 'Não foi possível carregar o leitor. Confira a internet ou use a câmera do celular.'; });
+    det = null; try { if ('BarcodeDetector' in window) det = new BarcodeDetector({ formats: cod ? ['ean_13', 'ean_8', 'upc_a', 'code_128', 'code_39', 'itf', 'qr_code'] : pt ? ['qr_code', 'code_128', 'code_39', 'ean_13', 'itf', 'codabar'] : ['qr_code'] }); } catch (e) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (x) { det = null; } }
+    var prep = det ? Promise.resolve() : cod ? zxing().catch(function () { sm.textContent = 'Não foi possível carregar o leitor de código de barras. Confira a internet.'; }) : jsqr().catch(function () { sm.textContent = 'Não foi possível carregar o leitor. Confira a internet ou use a câmera do celular.'; });
     navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }).then(function (st) {
       stream = st; sv.srcObject = st; return sv.play();
     }).then(function () { return prep; }).then(function () { lendo = true; quadro(); }).catch(function (e) {
@@ -477,6 +498,10 @@ var PORTAL = 'https://script.google.com/a/macros/adm.educacao.pe.gov.br/s/AKfycb
     if (!/^https:\/\/[a-z0-9-]+\.(googleusercontent|google)\.com$/.test(e.origin)) return;
     var m = e.data || {};
     if (m.eneide === 'recarregar') { fr.src = PORTAL + '?w=1&m=1'; return; }   /* botão mestre (Testar acessos): recarrega o portal sem apagar a sessão */
+    if (m.eneide === 'lerCod') {
+      try { e.source.postMessage({ eneide: 'lerCodOk', id: m.id }, e.origin); } catch (x) {}
+      pararScan(); var c = { w: e.source, o: e.origin, id: m.id }; escanear('cod'); cdAlvo = c; return;
+    }
     if (m.eneide !== 'ptCam') return;
     ptAlvo = { w: e.source, o: e.origin }; ptUlt = '';
     try { e.source.postMessage({ eneide: 'ptCamOk' }, e.origin); } catch (x) {}
