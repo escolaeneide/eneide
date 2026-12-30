@@ -63,7 +63,7 @@ h2{color:#1F3A7A;font-size:21px;margin:0 0 6px}
 .rotulo{text-align:center;font-size:13px;color:#666;text-transform:uppercase;letter-spacing:.08em;margin:16px 0 8px}
 .leg{font-size:13.5px;color:#666;margin-top:16px;line-height:1.4}
 .dados{background:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 1px 4px rgba(0,0,0,.09);margin-top:14px}
-.dados h2{font-size:19px}
+.dados h2{font-size:19px}.dados h3{color:#1F3A7A;font-size:16px;margin:10px 0 2px}.dgr{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px}@media(max-width:700px){.dgr{grid-template-columns:1fr}}
 .dados dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:8px 0 0;font-size:16px}
 .dados dt{color:#555}.dados dd{margin:0;font-weight:bold;color:#1a1a2e}
 .dados button{border:0;background:#eef2fa;color:#1F3A7A;font:inherit;font-weight:bold;font-size:13.5px;border-radius:8px;padding:4px 9px;margin-left:8px;cursor:pointer;vertical-align:1px}
@@ -93,7 +93,30 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
     <a href="#assistente"><div class="im" style="background-image:url(assistente-gestao.jpg)" role="img" aria-label="Foto da Assistente de Gestão"></div><div class="tx"><b>A Assistente de Gestão</b><span>Geane Alves Lima Santana</span></div></a>
     <a href="#organograma"><div class="im org" aria-hidden="true">🏫</div><div class="tx"><b>O Organograma da Escola</b><span>Como a escola está organizada</span></div></a>
   </div>
-  <p class="mut" style="margin:14px 2px 0">Conselho Escolar Ismael Francisco Nonato · CNPJ 03.422.400/0001-83 · <a href="#organograma" style="color:#1F3A7A;font-weight:bold">ver dados</a></p>
+  <div class="dados" id="dados">
+    <h2>Dados cadastrais</h2>
+    <div class="dgr">
+      <div>
+        <h3>Escola</h3>
+        <dl>
+          <dt>Nome</dt><dd>EREFEM Eneide Coelho Paixão Cavalcanti</dd>
+          <dt>CNPJ</dt><dd>10.572.071/2210-46<button type="button" data-cnpj="10.572.071/2210-46">Copiar</button></dd>
+          <dt>Vínculo</dt><dd>Secretaria de Educação e Esportes de Pernambuco (órgão público estadual)</dd>
+          <dt>Código INEP</dt><dd>26140179</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Conselho Escolar</h3>
+        <dl>
+          <dt>Razão social</dt><dd>Conselho Escolar Ismael Francisco Nonato</dd>
+          <dt>Nome fantasia</dt><dd>Escola Eneide Coelho Paixão Cavalcanti</dd>
+          <dt>CNPJ</dt><dd>03.422.400/0001-83<button type="button" data-cnpj="03.422.400/0001-83">Copiar</button></dd>
+          <dt>Natureza</dt><dd>Associação privada sem fins lucrativos</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="mut" style="margin:10px 0 0">Endereço: Rua Projetada, S/N – João de Deus – Petrolina/PE – CEP 56306-110</p>
+  </div>
 </section>
 
 <!-- gestora -->
@@ -177,15 +200,7 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
     </div>
     <p class="leg">Estrutura baseada no art. 79 do Regimento Escolar Unificado da Rede Estadual de Pernambuco. Os órgãos colegiados contam com a participação de toda a comunidade escolar. <a href="regimento.html#art-79" style="color:#1F3A7A;font-weight:bold">Ler o art. 79</a></p>
   </div>
-  <div class="dados" id="conselho">
-    <h2>Conselho Escolar</h2>
-    <p class="mut" style="margin:0">Dados cadastrais da unidade executora da escola.</p>
-    <dl>
-      <dt>Razão social</dt><dd>Conselho Escolar Ismael Francisco Nonato</dd>
-      <dt>Nome fantasia</dt><dd>Escola Eneide Coelho Paixão Cavalcanti</dd>
-      <dt>CNPJ</dt><dd>03.422.400/0001-83<button type="button" data-cnpj="03.422.400/0001-83">Copiar</button></dd>
-    </dl>
-  </div>
+  <p class="leg" style="text-align:center"><a href="#dados" style="color:#1F3A7A;font-weight:bold">🧾 Dados cadastrais e CNPJ da escola e do Conselho Escolar</a></p>
   <div class="troca"><a href="#gestora">A Gestora</a><a href="#assistente">A Assistente de Gestão</a></div>
 </section>
 
@@ -202,13 +217,13 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
   var VISTAS = { '': ['inicio', 'A Escola'], gestora: ['gestora', 'A Gestora'], assistente: ['assistente', 'A Assistente de Gestão'], organograma: ['organograma', 'O Organograma da Escola'] };
   var volta = document.getElementById('voltar');
   var mostrar = function () {
-    var h = location.hash.slice(1), v = VISTAS[h] || VISTAS[''];
+    var h = location.hash.slice(1), v = VISTAS[h] || VISTAS[''], irDados = h === 'dados';
     document.querySelectorAll('.vista').forEach(function (s) { s.hidden = s.id !== 'v-' + v[0]; });
     document.getElementById('tit').textContent = v[1];
     document.title = v[1] + ' – EREFEM Eneide Coelho Paixão Cavalcanti, Petrolina/PE';
     if (v[0] === 'inicio') { volta.textContent = '← Página inicial'; volta.href = './'; }
     else { volta.textContent = '← A Escola'; volta.href = '#'; }
-    window.scrollTo(0, 0);
+    if (irDados) { volta.textContent = '← A Escola'; volta.href = '#'; setTimeout(function () { document.getElementById('dados').scrollIntoView({ block: 'start' }); }, 0); } else window.scrollTo(0, 0);
   };
   volta.addEventListener('click', function (e) { if (location.hash.length > 1) { e.preventDefault(); history.pushState(null, '', location.pathname); mostrar(); } });
   window.addEventListener('hashchange', mostrar);
