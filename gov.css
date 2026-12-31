@@ -1,0 +1,17 @@
+/* Identidade visual do Governo de Pernambuco (Manual de Identidade Visual, abril 2023):
+   paleta oficial, azul institucional #0C2856, faixa multicolor e assinatura conjunta
+   com a Secretaria de Educação e Esporte. Fonte do manual: DIN 2014 (Adobe Fonts);
+   no site usa-se Fira Sans (livre, OFL) como alternativa. */
+@font-face{font-family:'Fira Sans';font-weight:300;font-style:normal;font-display:swap;src:url(lib/fontes/FiraSans-Light.woff) format('woff')}
+@font-face{font-family:'Fira Sans';font-weight:400;font-style:normal;font-display:swap;src:url(lib/fontes/FiraSans-Regular.woff) format('woff')}
+@font-face{font-family:'Fira Sans';font-weight:600;font-style:normal;font-display:swap;src:url(lib/fontes/FiraSans-SemiBold.woff) format('woff')}
+@font-face{font-family:'Fira Sans';font-weight:700;font-style:normal;font-display:swap;src:url(lib/fontes/FiraSans-Bold.woff) format('woff')}
+:root{--gov-azul:#0C2856}
+body{font-family:'DIN 2014','Fira Sans',Calibri,Carlito,Arial,sans-serif}
+.gov-faixa{height:6px;flex:none;background:linear-gradient(90deg,#4400FF 0 10%,#0068FF 0 20%,#00B7FF 0 30%,#3AE8C6 0 40%,#4AE23D 0 50%,#97E53C 0 60%,#FFCE00 0 70%,#FFB000 0 80%,#FF6700 0 90%,#ED282C 0)}
+.gov-ass{background:#fff;color:#0C2856;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding:18px 12px 14px;margin-top:22px;border-top:1px solid #e3e6ee}
+.gov-ass .esc{height:54px;width:54px;border-radius:50%}
+.gov-ass .sep{width:1px;height:58px;background:#0C2856;opacity:.25}
+.gov-ass .see{height:72px;width:auto;max-width:calc(100vw - 120px);object-fit:contain}
+.gov-ass p{flex-basis:100%;text-align:center;font-size:12.5px;margin:2px 0 0;line-height:1.4}
+@media (max-width:420px){.gov-ass .see{height:56px}.gov-ass .esc{height:42px;width:42px}.gov-ass .sep{height:44px}}

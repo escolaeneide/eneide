@@ -2,8 +2,8 @@
    - Guarda no celular só as páginas e figuras do site (nada de dados de aluno: a última consulta fica no próprio navegador).
    - Páginas: abre na hora a cópia guardada e busca a versão nova por trás (vale a partir da próxima abertura).
    - Avisos: Firebase Cloud Messaging (plano gratuito), com as bibliotecas guardadas no próprio site (pasta lib/). */
-const VERSAO = 'eneide-2027-01-j';
-const BASICO = ['./', 'pais.html', 'contato.html', 'matricula.html', 'solicitar.html', 'acompanhar.html', 'noticias.html', 'regimento.html', 'escola.html', 'gestora.jpg', 'assistente-gestao.jpg', 'manifest.json', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'ig.png', 'wa.png',
+const VERSAO = 'eneide-2027-01-k';
+const BASICO = ['./', 'pais.html', 'contato.html', 'matricula.html', 'solicitar.html', 'acompanhar.html', 'noticias.html', 'regimento.html', 'escola.html', 'gestora.jpg', 'assistente-gestao.jpg', 'manifest.json', 'icon-192.png', 'icon-512.png', 'favicon-32.png', 'favicon-48.png', 'apple-touch-icon.png', 'ig.png', 'wa.png', 'gov.css', 'gov-see.png', 'lib/fontes/FiraSans-Light.woff', 'lib/fontes/FiraSans-Regular.woff', 'lib/fontes/FiraSans-SemiBold.woff', 'lib/fontes/FiraSans-Bold.woff',
   'lib/jsQR.min.js', 'lib/firebase-app-compat.js', 'lib/firebase-messaging-compat.js'];
 
 try {
