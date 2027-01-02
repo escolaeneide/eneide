@@ -71,6 +71,17 @@ h2{color:#0C2856;font-size:21px;margin:0 0 6px}
 nav.pags{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:26px}
 nav.pags a{background:#fff;border:2px solid #0C2856;color:#0C2856;border-radius:12px;padding:12px;text-align:center;text-decoration:none;font-weight:bold}
 nav.pags a.lg{grid-column:1/-1}
+.opc .im.ini{display:flex;align-items:center;justify-content:center;background:#0C2856;color:#FFCE00;font-size:54px;font-weight:bold;letter-spacing:.04em}
+.ph{width:100%;aspect-ratio:3/4;border-radius:12px;background:#0C2856;color:#FFCE00;display:flex;align-items:center;justify-content:center;font-size:72px;font-weight:bold}
+.perfil .duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perfil .duo .ph{font-size:46px}
+.perfil .duo img{height:auto;display:block}
+.opc .im.duas2{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff}
+.opc .im.duas2>div{background:#0C2856 center/cover no-repeat}
+.opc .im.duas2 .ini2{display:flex;align-items:center;justify-content:center;color:#FFCE00;font-size:40px;font-weight:bold}
+@media(max-width:700px){.opc .im.duas2 .ini2{font-size:20px}}
+.perfil .duo small{display:block;text-align:center;font-size:14px;color:#0C2856;font-weight:bold;margin-top:4px}
+@media(max-width:700px){.opc .im.ini{font-size:30px}.perfil .ph{max-width:210px;margin:0 auto}.perfil .duo{max-width:320px;margin:0 auto}}
 .vista[hidden]{display:none!important}
 @media(max-width:700px){main{padding:10px 12px 36px}.topo img{width:42px;height:42px}h1{font-size:23px}
 .opc{grid-template-columns:1fr;gap:10px}.opc a{flex-direction:row;align-items:center}.opc .im{width:96px;flex:none;aspect-ratio:3/4}.opc .im.org{font-size:40px}
@@ -94,6 +105,9 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
     <a href="#gestora"><div class="im" style="background-image:url(gestora.jpg)" role="img" aria-label="Foto da Gestora"></div><div class="tx"><b>A Gestora</b><span>Jussiclecia Pereira Alencar</span></div></a>
     <a href="#assistente"><div class="im" style="background-image:url(assistente-gestao.jpg)" role="img" aria-label="Foto da Assistente de Gestão"></div><div class="tx"><b>A Assistente de Gestão</b><span>Geane Alves Lima Santana</span></div></a>
     <a href="#organograma"><div class="im org" aria-hidden="true">🏫</div><div class="tx"><b>O Organograma da Escola</b><span>Como a escola está organizada</span></div></a>
+    <a href="#secretaria"><div class="im" style="background-image:url(badu.jpg)" role="img" aria-label="Foto do Chefe de Secretaria"></div><div class="tx"><b>O Chefe de Secretaria</b><span>Badu Delmondes Teixeira</span></div></a>
+    <a href="#coordenacao"><div class="im duas2"><div style="background-image:url(leuda.jpg)" role="img" aria-label="Foto de Leuda"></div><div style="background-image:url(rosiana.jpg)" role="img" aria-label="Foto de Rosiana"></div></div><div class="tx"><b>A Coordenação Pedagógica</b><span>Leuda Fernandes Ferreira e Rosiana de Brito Luz Castro</span></div></a>
+    <a href="#biblioteca"><div class="im" style="background-image:url(katianne.jpg)" role="img" aria-label="Foto da Coordenadora de Biblioteca"></div><div class="tx"><b>A Biblioteca</b><span>Katianne Menezes, Coordenadora de Biblioteca</span></div></a>
   </div>
   <div class="dados" id="dados">
     <h2>Dados cadastrais</h2>
@@ -177,6 +191,88 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
   <div class="troca"><a href="#gestora">← A Gestora</a><a href="#organograma">O Organograma →</a></div>
 </section>
 
+<!-- chefe de secretaria -->
+<section class="vista" id="v-secretaria" hidden>
+  <div class="perfil">
+    <img src="badu.jpg" alt="Foto de Badu Delmondes Teixeira, Chefe de Secretaria da escola" width="420" height="560">
+    <div>
+      <span class="cargo">Chefe de Secretaria</span>
+      <h2>Badu Delmondes Teixeira</h2>
+      <p class="mut">Chefe de Secretaria da EREFEM Eneide Coelho Paixão Cavalcanti. A secretaria escolar cuida da escrituração escolar, do arquivo, da correspondência e da documentação da escola (art. 88 do regimento).</p>
+      <h3>O que faz o Chefe de Secretaria, segundo o Regimento Escolar Unificado</h3>
+      <ul>
+        <li>Organiza, guarda e conserva os documentos e arquivos da escola, com sigilo, para que qualquer documento possa ser encontrado rapidamente.</li>
+        <li>Mantém em dia e em ordem os registros escolares de estudantes e professores, zelando pela sua fidedignidade.</li>
+        <li>Cuida do recebimento de matrículas e transferências e da respectiva documentação.</li>
+        <li>Assina, junto com a Gestora, os históricos escolares, declarações e certificados expedidos pela escola.</li>
+        <li>Atende estudantes, famílias, professores e a comunidade em assuntos de documentação e fornece as informações solicitadas.</li>
+        <li>Lavra as atas dos órgãos colegiados e dos resultados finais, de recuperação e de outros processos de avaliação.</li>
+        <li>Cuida da comunicação externa da escola e responde pelo cumprimento normativo e legal da unidade.</li>
+      </ul>
+      <a class="ir" href="regimento.html#art-90">📜 Ler o art. 90 do regimento</a>
+    </div>
+  </div>
+  <div class="troca"><a href="#coordenacao">A Coordenação Pedagógica →</a><a href="#organograma">O Organograma →</a></div>
+</section>
+
+<!-- coordenação pedagógica -->
+<section class="vista" id="v-coordenacao" hidden>
+  <div class="perfil">
+    <div class="duo">
+      <div><img src="leuda.jpg" alt="Foto de Leuda Fernandes Ferreira, Educadora de Apoio" width="420" height="560"><small>Leuda</small></div>
+      <div><img src="rosiana.jpg" alt="Foto de Rosiana de Brito Luz Castro, Educadora de Apoio" width="420" height="560"><small>Rosiana</small></div>
+    </div>
+    <div>
+      <span class="cargo">Coordenação Pedagógica</span>
+      <h2>Leuda Fernandes Ferreira e Rosiana de Brito Luz Castro</h2>
+      <p class="mut">A coordenação pedagógica da EREFEM Eneide Coelho Paixão Cavalcanti é feita pelas Educadoras de Apoio, que integram a equipe pedagógica, junto com os Analistas em Gestão Educacional (art. 85 do regimento).</p>
+      <h3>O que faz a Coordenação Pedagógica (Educador de Apoio), segundo o Regimento Escolar Unificado</h3>
+      <ul>
+        <li>Coordenam, com os demais segmentos da escola, o planejamento, a construção, a implementação e a avaliação do Projeto Político-Pedagógico.</li>
+        <li>Coordenam, acompanham e avaliam as ações pedagógicas da escola.</li>
+        <li>Promovem a formação continuada dos professores, articuladas com a Secretaria de Educação e Esporte e a GRE.</li>
+        <li>Acompanham, com a Gestão, o currículo, as aprendizagens e os resultados das turmas.</li>
+        <li>Apoiam os professores com subsídios pedagógicos para melhorar a aprendizagem dos estudantes.</li>
+        <li>Apoiam as famílias e responsáveis em relação ao desempenho escolar e a outros temas do dia a dia.</li>
+        <li>Realizam as reuniões pedagógicas previstas no calendário escolar.</li>
+      </ul>
+      <a class="ir" href="regimento.html#art-86">📜 Ler o art. 86 do regimento</a>
+    </div>
+  </div>
+  <div class="troca"><a href="#secretaria">← O Chefe de Secretaria</a><a href="#biblioteca">A Biblioteca →</a></div>
+</section>
+
+<!-- biblioteca -->
+<section class="vista" id="v-biblioteca" hidden>
+  <div class="perfil">
+    <img src="katianne.jpg" alt="Foto de Katianne Menezes, Coordenadora de Biblioteca" width="420" height="560">
+    <div>
+      <span class="cargo">Coordenadora de Biblioteca</span>
+      <h2>Katianne Menezes</h2>
+      <p class="mut">Coordenadora da Biblioteca da EREFEM Eneide Coelho Paixão Cavalcanti. A biblioteca é um espaço pedagógico de informação, pesquisa e lazer: o acervo fica à disposição de professores, funcionários e estudantes durante o horário de funcionamento da escola (art. 56 do regimento).</p>
+      <h3>Para que serve a biblioteca</h3>
+      <ul>
+        <li>Criar um ambiente favorável à formação do hábito de leitura.</li>
+        <li>Ser instrumento de informação e de difusão cultural na escola.</li>
+        <li>Estimular o interesse pela leitura e a aquisição de novos conhecimentos.</li>
+        <li>Oferecer momentos de lazer com leituras recreativas.</li>
+        <li>Apoiar o ensino e a pesquisa de professores e estudantes.</li>
+        <li>Trabalhar junto com o Atendimento Educacional Especializado (AEE) em ações de inclusão escolar.</li>
+      </ul>
+      <h3>O que faz a Coordenadora de Biblioteca, segundo o Regimento Escolar Unificado</h3>
+      <ul>
+        <li>Organiza o acervo, o tombamento, a classificação e o empréstimo dos livros, e cuida da conservação da biblioteca.</li>
+        <li>Elabora o projeto pedagógico e o regimento interno da biblioteca, em sintonia com o Projeto Político-Pedagógico da escola.</li>
+        <li>Divulga a biblioteca, seus serviços e o acervo para toda a comunidade escolar.</li>
+        <li>Orienta professores e estudantes na realização de pesquisas.</li>
+        <li>Propõe e desenvolve projetos de formação de leitores e escritores.</li>
+      </ul>
+      <a class="ir" href="regimento.html#art-57">📜 Ler os arts. 56 a 58 do regimento</a>
+    </div>
+  </div>
+  <div class="troca"><a href="#coordenacao">← A Coordenação Pedagógica</a><a href="#organograma">O Organograma →</a></div>
+</section>
+
 <!-- organograma -->
 <section class="vista" id="v-organograma" hidden>
   <div class="org">
@@ -213,7 +309,7 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
     <p class="leg">Estrutura baseada no art. 79 do Regimento Escolar Unificado da Rede Estadual de Pernambuco. Os órgãos colegiados contam com a participação de toda a comunidade escolar. <a href="regimento.html#art-79" style="color:#0C2856;font-weight:bold">Ler o art. 79</a></p>
   </div>
   <p class="leg" style="text-align:center"><a href="#dados" style="color:#0C2856;font-weight:bold">🧾 Dados cadastrais e CNPJ da escola e do Conselho Escolar</a></p>
-  <div class="troca"><a href="#gestora">A Gestora</a><a href="#assistente">A Assistente de Gestão</a></div>
+  <div class="troca"><a href="#gestora">A Gestora</a><a href="#assistente">A Assistente de Gestão</a><a href="#secretaria">O Chefe de Secretaria</a><a href="#coordenacao">A Coordenação Pedagógica</a><a href="#biblioteca">A Biblioteca</a></div>
 </section>
 
 <nav class="pags" aria-label="Outras páginas">
@@ -227,7 +323,7 @@ nav.pags{gap:6px}nav.pags a{padding:9px 6px;font-size:14px;border-width:1.5px}}
 <div class="gov-ass" role="contentinfo"><img class="esc" src="icon-192.png" alt="Brasão da EREFEM Eneide Coelho Paixão Cavalcanti"><span class="sep" aria-hidden="true"></span><img class="see" src="gov-see.png" alt="Secretaria de Educação e Esporte – Governo de Pernambuco"><p>EREFEM Eneide Coelho Paixão Cavalcanti · Gerência Regional de Educação do Sertão do Médio São Francisco<br>Rua Projetada, S/N – João de Deus – Petrolina/PE</p></div>
 <script>
 (function () {
-  var VISTAS = { '': ['inicio', 'A Escola'], gestora: ['gestora', 'A Gestora'], assistente: ['assistente', 'A Assistente de Gestão'], organograma: ['organograma', 'O Organograma da Escola'] };
+  var VISTAS = { '': ['inicio', 'A Escola'], gestora: ['gestora', 'A Gestora'], assistente: ['assistente', 'A Assistente de Gestão'], organograma: ['organograma', 'O Organograma da Escola'], secretaria: ['secretaria', 'O Chefe de Secretaria'], coordenacao: ['coordenacao', 'A Coordenação Pedagógica'], biblioteca: ['biblioteca', 'A Biblioteca'] };
   var volta = document.getElementById('voltar');
   var mostrar = function () {
     var h = location.hash.slice(1), v = VISTAS[h] || VISTAS[''], irDados = h === 'dados';
